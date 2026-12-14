@@ -135,7 +135,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .ch:not(.hero)>div{padding-bottom:96px;width:100%}
  .ch p{margin-top:10px;font-size:17px}.ch .acts{margin-top:20px;gap:10px}.ch .btn{flex:1 1 100%}
  .foto{width:100%;height:70%;background-position:50% 0;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
- .ch>div::before{content:"";position:absolute;z-index:-1;inset:auto calc(var(--g)*-1) 0;height:56%;background:linear-gradient(#f4f8f800,#f4f8f8f5 42%)}
+ .ch>div::before{content:"";position:absolute;z-index:-1;inset:auto calc(var(--g)*-1) 0;height:44%;background:linear-gradient(#f4f8f800,#f4f8f8f5 34%)}
  .seg{top:calc(100svh - 72px);width:calc(100% - 2*var(--g));max-width:460px}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}
  #atlas::before{content:"";position:absolute;inset:auto 0 0;height:350px;background:linear-gradient(#f4f8f800,#f4f8f8 26%)}
  .lay{left:0;right:0;top:auto;bottom:228px;transform:none;width:auto}
@@ -154,6 +154,8 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .lab{font-size:13px;padding:3px 9px}.lab::before{width:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.eco .gl{background:#fffffff2;-webkit-backdrop-filter:none;backdrop-filter:none}.eco .foto{will-change:opacity}
+@media(max-width:760px){.eco .lay>.gl{background:none}}
 @media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
@@ -219,7 +221,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 </div></footer>
 
 <script type="module">
-import { tana } from './assets/tana/tana.js';
+import { tana } from './assets/tana/tana.js?v=3';
 const APP='https://shaxriyor696.github.io/DrBek/'; // ilova manzili
 const $=i=>document.getElementById(i), link=h=>APP+(h?'#'+h:'');
 document.querySelectorAll('[data-app]').forEach(a=>a.href=link(a.dataset.app));
@@ -244,13 +246,18 @@ const LB={3:[['yurak',/^wall of .*ventricle/i,'Yurak'],['yurak',/^arch of aorta/
  5:[['miya',/cerebellum/i,'Miyaça'],['miya',/left occipital lobe/i,'Ensa bölagi'],['miya',/left middle frontal gyrus/i,'Peşona bölagi'],['miya',/left middle temporal gyrus/i,'Çakka bölagi']]};
 const LAY=[['muskul','Muskullar','#d35a4e'],['suyak','Skelet','#d3bd8c'],['tomir','Qon tomirlar','#4f80e8',['arteriya','vena']],['azo','Içki a’zolar','#e08a5a',['azo','yurak']],['miya','Miya','#dc9a86'],['teri','Teri','#c98f72']];
 
-let ready=0,T=null,cur=null,drag=0,tilt=0,zoom=1,sel=null,quiz=null,first=0,seen=true,lastT=0,slow=0,dpr=Math.min(devicePixelRatio||1,innerWidth<760?1.75:2),mx=0;
+let ready=0,T=null,cur=null,drag=0,tilt=0,zoom=1,sel=null,quiz=null,first=0,seen=true,lastT=0,slow=0,mx=0;
+// eco — telefon, planşet yoki kuçsiz kompyuter: faqat harakat paytida çiziladi, töxtaganda esa töliq aniqlikda bir kadr
+let eco=innerWidth<=760||matchMedia('(pointer:coarse)').matches,lo=eco?1.6:Math.min(devicePixelRatio||1,2),dirty=1,still=0,hq=0,scT=0;
+const hi=()=>Math.min(devicePixelRatio||1,3,Math.sqrt(3.4e6/(stage.clientWidth*stage.clientHeight||1)));
+const setEco=()=>{eco=true;document.documentElement.classList.add('eco')};if(eco)setEco();addEventListener('scroll',()=>scT=performance.now(),{passive:true});
 const on={...all}, mob=()=>innerWidth<=760;
 $('lay').insertAdjacentHTML('beforeend',LAY.map(l=>`<button type="button" role="switch" aria-checked="${!!on[(l[3]||[l[0]])[0]]}" style="--c:${l[2]}"><i></i>${l[1]}</button>`).join(''));
 [...$('lay').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{const g=LAY[i][3]||[LAY[i][0]],v=on[g[0]]?0:1;g.forEach(s=>on[s]=v&&s==='teri'?.6:v);b.setAttribute('aria-checked',!!v)});
 
 // Qaysi sahnadamiz: 0..6 (kasr bilan)
-const where=()=>{const y=scrollY+innerHeight*.0;let p=0;for(let i=0;i<chs.length;i++){const t=chs[i].offsetTop+$('story').offsetTop,h=chs[i].offsetHeight;if(y>=t-1)p=i+Math.min(1,Math.max(0,(y-t)/h))}return Math.min(6,p)};
+let box=[];const meas=()=>{box=chs.map(c=>[c.offsetTop+$('story').offsetTop,c.offsetHeight]);dirty=1};addEventListener('resize',meas);addEventListener('load',meas);meas();
+const where=()=>{const y=scrollY;let p=0;for(let i=0;i<chs.length;i++){const[t,h]=box[i];if(y>=t-1)p=i+Math.min(1,Math.max(0,(y-t)/h))}return Math.min(6,p)};
 const ease=x=>x*x*(3-2*x), mix=(a,b,t)=>a+(b-a)*t;
 let nt=.1;const navh=()=>{const b=document.querySelector('header').getBoundingClientRect().bottom;nt=(b+(mob()?14:22))/stage.clientHeight};addEventListener('resize',navh);navh();
 // Har sahnada boş tepasi navbar ostidan boşlanadi: kamera kerak bölsa kötariladi
@@ -271,24 +278,34 @@ const setLabs=i=>{if(labFor===i)return;labFor=i;labs.innerHTML='';lb=(LB[i]||[])
 
 function frame(t){requestAnimationFrame(frame);if(!T||!seen)return;
  const dt=Math.min(.05,(t-lastT)/1000||.016);lastT=t;const p=where(),g=target(p),ts=t/1000;
- const w=Math.round(stage.clientWidth*dpr),h=Math.round(stage.clientHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
- g.yaw+=drag+(calm?0:Math.sin(ts*.35)*.16*(1-g.ui*.75)+mx*.12*(1-g.ui));g.pitch=tilt;g.h/=g.ui?mix(1,zoom,g.ui):1;
+ g.yaw+=drag+(calm||eco?0:Math.sin(ts*.35)*.16*(1-g.ui*.75)+mx*.12*(1-g.ui));g.pitch=tilt;g.h/=g.ui?mix(1,zoom,g.ui):1;
  if(sel&&g.ui&&zoom>1.05)g.y=mix(g.y,sel.c[1],Math.min(1,(zoom-1)*.9));
- if(p<1.1){const k=Math.min(1,Math.max(0,(p-.16)/.2));$('foto').style.opacity=1-k;$('foto').style.transform=`scale(${1+p*.12+(calm?0:Math.sin(ts*.9)*.0025)}) translateX(${calm?0:mx*-.5}%)`}$('foto').style.visibility=p<.4?'visible':'hidden';cv.style.opacity=ready?Math.min(1,Math.max(0,(p-.3)/.16)):0;
- const q=calm||!cur?1:1-Math.exp(-dt*7);if(!cur)cur=structuredClone(g);
+ if(p<1.1){const k=Math.min(1,Math.max(0,(p-.16)/.2));$('foto').style.opacity=1-k;$('foto').style.transform=`scale(${1+p*.12+(calm||eco?0:Math.sin(ts*.9)*.0025)}) translateX(${calm||eco?0:mx*-.5}%)`}$('foto').style.visibility=p<.4?'visible':'hidden';cv.style.opacity=ready?Math.min(1,Math.max(0,(p-.3)/.16)):0;
+ const q=calm||!cur?1:1-Math.exp(-dt*(eco?10:7));if(!cur)cur=structuredClone(g);
  for(const k in g)if(k==='vis')for(const s in g.vis)cur.vis[s]=mix(cur.vis[s],g.vis[s],q);else cur[k]=((k==='cut'||k==='xs'||k==='xm')&&(g[k]>5||cur[k]>5))?g[k]:mix(cur[k],g[k],q);
- setSeg(p);T.sel=sel&&g.ui>.5?sel.s:null;T.draw(cur,ts);
+ setSeg(p);const ns=sel&&g.ui>.5?sel.s:null;if(ns!==T.sel){T.sel=ns;dirty=1}T.still=calm||eco;paintFrame(g,t,ts,dt);
  const n=Math.round(p),near=Math.abs(p-Math.floor(p));const li=LB[Math.floor(p)]&&near<.5?Math.floor(p):-1;if(li!==labFor&&lb.length)lb.forEach(l=>l.e.style.opacity=0);if(li>=0)setLabs(li);
  if(li>=0&&li===labFor){const W=stage.clientWidth,H=stage.clientHeight;const pts=lb.map(l=>{const[x,y]=T.project(l.p,cur.ex);return{l,x:x*W,y:y*H}});const cx=pts.reduce((a,o)=>a+o.x,0)/pts.length;
   for(const sd of[0,1]){const c=pts.filter(o=>(o.x<cx?0:1)===sd).sort((a,b)=>a.y-b.y);let py=-99;for(const o of c){const yy=Math.max(o.y-14,py+(mob()?26:36));py=yy;const e=o.l.e,g2=mob()?26:54,ww=e.offsetWidth;e.className='lab'+(sd?'':' l');let x=sd?o.x+g2:o.x-g2-ww;x=Math.max(8,Math.min(W-ww-8,x));e.style.transform=`translate(${x}px,${yy}px)`;e.style.opacity=near<.45?1:0}}}
- document.querySelectorAll('.chs>.ch>div').forEach((d,i)=>{const a=p-i;d.style.opacity=i===0?Math.max(0,1-Math.max(0,a-.16)*5.5):Math.max(0,Math.min(1,(a+.12)*7,(.72-a)*6))});
+ txt.forEach((d,i)=>{const a=p-i;d.style.opacity=i===0?Math.max(0,1-Math.max(0,a-.16)*5.5):Math.max(0,Math.min(1,(a+.12)*7,(.72-a)*6))});
  $('atlas').style.opacity=Math.max(0,(g.ui-.75)*4);$('atlas').style.visibility=g.ui>.7?'visible':'hidden';
- slow=dt>.03?slow+1:Math.max(0,slow-1);if(slow>45&&dpr>1){dpr=Math.max(1,dpr-.35);slow=0}
 }
+const txt=[...document.querySelectorAll('.chs>.ch>div')];
+const size=k=>{const w=Math.round(stage.clientWidth*k),h=Math.round(stage.clientHeight*k);if(Math.abs(cv.width-w)>1||Math.abs(cv.height-h)>1){cv.width=w;cv.height=h;return 1}return 0};
+// Qaysi sifatda va umuman çiziş kerakmi — şu yerda hal bölinadi
+function paintFrame(g,t,ts,dt){
+ if(!ready)return;
+ if(!eco){size(lo);T.draw(cur,ts);slow=dt>.03?slow+1:Math.max(0,slow-1);if(slow>50){setEco();lo=Math.min(lo,1.5);slow=0;dirty=1}return}
+ let d=0;for(const k in g)if(k==='vis')for(const s in g.vis)d=Math.max(d,Math.abs(cur.vis[s]-g.vis[s])*.15);else if(typeof g[k]==='number')d=Math.max(d,Math.abs(cur[k]-g[k]));
+ if(d<.0012){for(const s in g.vis)cur.vis[s]=g.vis[s];for(const k in g)if(k!=='vis')cur[k]=g[k]}
+ const key=JSON.stringify(cur),mv=key!==paintFrame.k;paintFrame.k=key;
+ if(mv){still=t;hq=0;size(lo);T.draw(cur,ts,1);if(dt>.024)slow++;else slow=Math.max(0,slow-.5);if(slow>8&&lo>1){lo=Math.max(1,lo-.2);slow=0}}
+ else if((!hq||dirty)&&(dirty||(t-still>110&&t-scT>110))){size(hi());T.draw(cur,ts);hq=1}
+ dirty=0}
 
 // Karta, tanlaş va oyun
 const side=p=>/^right|\bright\b/i.test(p.en)?'Öng':/^left|\bleft\b/i.test(p.en)?'Çap':'';
-const paint=()=>T.flag((s,i)=>sel&&sel.s===s&&(sel.i===i||(quiz&&T.meta.sys[s].parts[i][5]===sel.l))?1:0);
+const paint=()=>{dirty=1;T.flag((s,i)=>sel&&sel.s===s&&(sel.i===i||(quiz&&T.meta.sys[s].parts[i][5]===sel.l))?1:0)};
 const show=p=>{sel=p;const[n,d,,tp]=T.meta.lugat[p.l];$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">Darsini öqiş</a>`:'<button type="button" class="btn">Meni sina</button>');
  const c=$('card');c.querySelector('h3').textContent=n;c.querySelector('em').textContent=(side(p)?side(p)+' tomon · ':'')+p.en;c.querySelector('p').textContent=d;const b=c.querySelector('button');if(b)b.onclick=play;paint()};
 const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML='<h3>Istalgan qismni bosing</h3><p>Nomi va vazifasi şu yerda çiqadi. Yoki bilimingizni sinab köring: biz aytamiz, siz tanadan topasiz.</p><button type="button" class="btn">Meni sina</button>';$('card').querySelector('button').onclick=play};
@@ -311,7 +328,7 @@ cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.15,ArrowRight:.15}[e.key]
 const zm=k=>zoom=Math.max(.8,Math.min(4.5,zoom*k));$('zi').onclick=()=>zm(1.35);$('zo').onclick=()=>zm(1/1.35);
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
 
-try{T=await tana(cv,{base:'assets/tana/',lite:mob(),onProgress:f=>$('bar').style.width=f*100+'%'});cv.style.opacity=0;requestAnimationFrame(frame);await T.ready;intro();ready=1;$('bar').style.opacity=0;if(calm)T.still=true}
+try{T=await tana(cv,{base:'assets/tana/',lite:eco,onProgress:f=>$('bar').style.width=f*100+'%'});cv.style.opacity=0;requestAnimationFrame(frame);await T.ready;intro();ready=1;meas();$('bar').style.opacity=0;if(calm)T.still=true}
 catch(e){console.error(e);T=null;$('foto').style='';document.documentElement.classList.add('no3d');$('bar').remove()}
 </script>
 </body>
