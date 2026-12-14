@@ -11,9 +11,10 @@ const Z={
  opka:['c48f88','7d5a60',.4,0,.12,1,.75,0,.9],bronx:['cfc3b4','a98f80',.34,0,.2,.4,.8,1,.7],buyrak:['6f241c','4a1411',.27,0,.2,.5,1,0,.6],taloq:['4c1d2b','321019',.28,0,.08,.6,1,0,.5],bez:['c99868','a56f48',.36,0,.25,.9,.85,0,.9],qovuq:['c79a80','9c6452',.3,.2,.6,.5,.95,1,.9],
  miya:['c9a497','9b6b62',.34,0,.8,.5,.95,0,1],oq:['d8c8b0','b79c83',.4,.35,.1,.3,.7,0,.8],nerv:['d9c58e','b59a5c',.36,.6,.05,.3,.7,0,.7],koz:['dcd9d0','c4a79a',.12,0,.35,.25,1,0,.6],teri:['b98268','9a5d48',.5,0,.03,.6,.18,0,1]};
 Z.moyak=['d8c2b2','b08d82',.3,0,.35,.4,.95,0,.9];Z.olat=['b3746a','8c4d48',.34,0,.4,.5,.85,0,.9];
+Z.lab=['8f423c','6b2b28',.36,0,.04,.4,.45,0,.9];Z.galea=['bd9682','9a6a58',.42,0,.1,.6,.5,0,.9];
 const pick=(s,n)=>{const u=L[find(n,s)][0];const t=r=>r.test(u),e=r=>r.test(n);
  if(s=='suyak')return t(/Tiş/)?'tish':t(/Milk/)?'milk':t(/toğay|Toğay|disk/)?'toghay':'suyak';
- if(s=='muskul')return t(/pay|Pay|Oq çiziq|tasma/)?'pay':'muskul';
+ if(s=='muskul')return e(/red lip/)?'lab':e(/aponeurosis$/)&&e(/epicranial/)?'galea':t(/pay|Pay|Oq çiziq|tasma/)?'pay':'muskul';
  if(s=='arteriya')return t(/Öpka/)?'opkaart':'arteriya';if(s=='vena')return t(/Öpka/)?'opkaven':'vena';
  if(s=='yurak')return e(/valve|cusp|leaflet/i)?'klapan':'yurak';
  if(s=='miya')return t(/Köz soqqasi/)?'koz':t(/nerv/)?'nerv':t(/Oq modda|Qadoqsimon/)?'oq':t(/Quloq/)?'teri':t(/yordamçi/)?'milk':'miya';

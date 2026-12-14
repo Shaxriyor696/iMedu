@@ -21,7 +21,9 @@ void main(){vId=int(aP.w);vec4 c=texelFetch(uT,ivec2(vId,0),0);vSt=c.a;vP=uMin+v
  vec2 e=aO;vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x<0.?-1.:1.,n.y<0.?-1.:1.);vN=n;vX=aX.xyz;gl_Position=uVP*vec4(vW,1.);}`;
 const CLIP = `in vec3 vP,vN,vW,vQ;in vec3 vX;flat in int vId;flat in float vSt;
 uniform float uVis,uLo,uHi,uCut;uniform sampler3D uN;uniform sampler2D uT;uniform int uSys;
-bool gone(){if(uSys==3&&uLo>-8.5&&vP.y>1.478)return true;if(uSys==6&&uLo>-8.5&&abs(texelFetch(uT,ivec2(vId,1),0).a-.46)<.005)return true;if(vP.x<uLo||vP.x>uHi||vW.z>uCut)return true;return uVis<.999&&texture(uN,vP*5.).r*.8+texture(uN,vP*21.).g*.2>uVis;}
+// boş kesimdan keyinroq qoladi: avval tana oçiladi, yuz butun turadi
+float cutZ(){return uCut+(vP.y>1.475?.085:0.);}
+bool gone(){if(uSys==3&&uLo>-8.5&&vP.y>1.478)return true;if(uSys==6&&uLo>-8.5&&abs(texelFetch(uT,ivec2(vId,1),0).a-.46)<.005)return true;if(vP.x<uLo||vP.x>uHi||vW.z>cutZ())return true;return uVis<.999&&texture(uN,vP*5.).r*.8+texture(uN,vP*21.).g*.2>uVis;}
 `;
 const FD = COMMON + CLIP + `void main(){if(gone())discard;}`;
 const FP = COMMON + CLIP + `uniform int uPick;out vec4 o;void main(){if(gone())discard;o=vec4(float(uPick)/255.,float(vId&255)/255.,float(vId>>8)/255.,1.);}`;
@@ -50,7 +52,7 @@ void main(){
  float bx=0.,by=0.;float ao=vX.x,cav=(vX.y-.5)*2.,ten=vX.z;vec3 p=vP;bool cap=false;
  if(!gl_FrontFacing){N=-N;
   if(kind!=1.&&uSys!=0){ // kesilgan yuza: içi töla
-   vec3 ray=-V;vec3 pn=uCut<5.&&abs(ray.z)>.02?vec3(0,0,1):vec3(1,0,0);float pl=uCut<5.?uCut:(uLo>-5.?uLo:uHi);float t=uCut<5.?(uCut-uEye.z)/ray.z:(pl-uEye.x)/(abs(ray.x)<.02?.02:ray.x);
+   vec3 ray=-V;vec3 pn=uCut<5.&&abs(ray.z)>.02?vec3(0,0,1):vec3(1,0,0);float pl=uCut<5.?uCut:(uLo>-5.?uLo:uHi);float t=uCut<5.?(cutZ()-uEye.z)/ray.z:(pl-uEye.x)/(abs(ray.x)<.02?.02:ray.x);
    p=uEye+ray*t-(vW-vP);N=uCut<5.?vec3(0,0,1):vec3(uLo>-5.?-1.:1.,0,0);cap=true;ao=.82;cav=0.;ten*=.5;}
   else ao*=.55;}
  {vec3 ng=cross(dFdx(vW),dFdy(vW));ng=normalize(ng+1e-20);if(dot(ng,V)<0.)ng=-ng;if(!cap)N=normalize(mix(ng,N,smoothstep(-.1,.35,dot(N,ng))*smoothstep(-.05,.12,dot(N,V))));}

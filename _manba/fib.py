@@ -7,7 +7,8 @@ R='raw/';m=json.load(open(R+'baked.json'))['sys']['muskul'];P=np.fromfile(R+'mus
 Q=P.copy();U=np.zeros(len(P));t0=time.time();bad=0;tot=los=0;slim_n=0
 const=re.compile(r'oblique|intercostal|innermost|transversus abd|diaphragm|platysma|membrane|fascia|ligament|retinac|mylohyoid',re.I)
 td=d[I[:,0]]
-for k,p in enumerate(m['parts']):
+YZ=np.load('yuz/q.npz');K0=int(YZ['K0']);v0=int(YZ['v0'])
+for k,p in enumerate(m['parts'][:K0]):
     ix=np.nonzero(d==k)[0];
     if len(ix)<8: continue
     T=I[td==k];inv=np.full(len(P),-1);inv[ix]=np.arange(len(ix));T=inv[T];X=P[ix];n0=len(X)
@@ -78,10 +79,10 @@ for k,p in enumerate(m['parts']):
     if DBG and re.search('sartorius',p[0],re.I):
         nc,lb=sp.csgraph.connected_components(W);print(p[0],'n',n,'bolak',nc,np.bincount(lb)[:6],'band',band.sum(),'stuck',stuck.sum(),'ok<.9',(ok<.9).sum(),'ax',ax.round(2),'mid',mid.round(2),'u',np.percentile(u,[5,25,50,75,95]).round(2))
     tot+=n;los+=(ok<.9).sum();f=np.where((ok<.9)[:,None],flat,f);Q[ix]=f[:n0];U[ix]=u[:n0]
-mn=np.array(json.load(open(R+'tana.json'))['min']);ext=json.load(open(R+'tana.json'))['ext']
+mn=np.array(json.load(open(R+'tana.json'))['min']);ext=json.load(open(R+'tana.json'))['ext'];Q[v0:]=YZ['q']+mn
 q=np.clip((Q-mn)/ext*65535,0,65535).round().astype('<u2');out=np.zeros((len(P),4),'<u2');out[:,:3]=q;out.tofile(R+'muskul.q');x=np.fromfile(R+'muskul.x','u1').reshape(-1,4)
 for k,p in enumerate(m['parts']):
     if re.search('external oblique',p[0],re.I):
         ix=np.nonzero(d==k)[0];X=P[ix];edge=.078-.03*np.clip((.98-X[:,1])/.1,-1.5,1)*0-.02*np.clip((X[:,1]-1.1)/.12,0,1);t=np.clip((edge+.012-np.abs(X[:,0]))/.024,0,1)*(X[:,2]>0);x[ix,2]=(t*215).astype('u1')
     if re.search('platysma',p[0],re.I): x[d==k,2]=0
-x.tofile(R+'muskul.x');print('uzun',slim_n,'ok',bad,'yetmagan %',round(los/tot*100,1),round(time.time()-t0),'s')
+x[v0:,2]=(YZ['t']*255).astype('u1');x.tofile(R+'muskul.x');print('uzun',slim_n,'ok',bad,'yetmagan %',round(los/tot*100,1),round(time.time()-t0),'s')
