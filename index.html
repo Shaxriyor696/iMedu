@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMedu landing</title>
+<meta name="claude:search" content="iMedu landing page in Uzbek: a platform for learning medicine, with physiology as its first open subject. A full-screen interactive 3D human body peels from muscles to skeleton, vessels, organs and brain as you scroll, then opens as an anatomy explorer with layers, a section plane, an exploded view and a find-the-organ quiz. Light, clean iOS style with frosted glass bars, switches and grouped lists.">
+<meta name="description" content="Tibbiyotni o‘zbek tilida o‘rganish platformasi: 3D inson tanasi, darslar, izohli rasmlar va testlar. Birinchi fan — fiziologiya.">
+<meta name="theme-color" content="#f4f8f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iMedu — tibbiyot özbek tilida">
+<meta property="og:description" content="Inson tanasini 3D da oçing, söng darsini öqing.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" type="image/png" href="assets/imedu-mono-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f8f8;--group:#eaf0f1;--teal:#006b73;--mint:#d2eeea;--ink:#0c2227;--soft:#4a6167;--line:#3c5a6029;--fill:#5b808724;--sel:#ffc94d;
+ --g:max(4vw,16px);--nav:64px;--top:14px;--spring:cubic-bezier(.3,1.35,.5,1);
+ --glass:#ffffffb8;--rim:inset 0 0 0 1px #ffffffb0,0 0 0 .5px #0c22271f,0 10px 34px #0c222724}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Manrope,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Manrope,"Segoe UI",system-ui,sans-serif;text-wrap:balance}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.028em}
+h1{font-size:clamp(40px,5.7vw,84px)}
+h2{font-size:clamp(36px,4.9vw,70px)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #008c96;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;border:0;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;background:var(--teal);color:#fff;transition:background .2s,transform .35s var(--spring)}
+.btn:hover{background:#00585f}.btn:active,.seg button:active,.rail a:active{transform:scale(.96)}
+.btn.line{background:var(--fill);color:var(--teal)}.btn.line:hover{background:#5b808738}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:10px}
+.gl{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:var(--rim)}
+
+header{position:fixed;left:var(--g);right:var(--g);top:var(--top);z-index:6;max-width:1360px;margin:auto;height:var(--nav);padding:0 9px 0 20px;display:flex;align-items:center;gap:26px;border-radius:99px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;border-radius:12px}
+.logo img:first-child{width:34px;border-radius:8px}.logo img:last-child{height:21px;width:auto}
+header nav{display:flex;gap:4px}header nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 15px;border-radius:99px;transition:background .2s}header nav a:hover{background:var(--fill)}
+header .btn{min-height:46px;padding:0 21px;font-size:16px}
+
+.story{position:relative;background:var(--bg)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(62vw 88vh at 68% 46%,#d3e3e6,#dde9eb 42%,var(--bg) 96%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-4px}
+.foto{position:absolute;right:0;top:calc(var(--top) + var(--nav) + 20px);height:calc(100% - var(--top) - var(--nav) - 20px);width:min(62vw,72vh);transform-origin:60% 30%;will-change:opacity,transform;background:url(assets/bosh-odam.webp) 50% 0/cover;-webkit-mask:linear-gradient(90deg,#0000,#0003 8%,#000a 18%,#000 30%);mask:linear-gradient(90deg,#0000,#0003 8%,#000a 18%,#000 30%)}
+.no3d canvas,.no3d #atlas,.no3d .ch:not(.hero),.no3d .line,.no3d .seg{display:none}.no3d .ch.hero{height:100vh;height:100svh}
+.bar{position:absolute;left:0;bottom:0;height:4px;border-radius:0 4px 4px 0;background:var(--teal);width:0;transition:opacity .5s}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-weight:600;font-size:16px;letter-spacing:-.01em;white-space:nowrap;opacity:0;transition:opacity .3s;line-height:1.3;padding:5px 13px;border-radius:99px;background:#fffffff2;box-shadow:0 0 0 .5px #0c222726,0 3px 12px #0c222726}
+.lab::before{content:"";position:absolute;right:100%;top:calc(50% - 1px);width:var(--w,52px);height:2px;background:var(--teal);box-shadow:0 0 0 1px #ffffffb3}
+.lab.l::before{right:auto;left:100%}
+.segw{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:flex-start}.seg{position:sticky;pointer-events:auto;top:calc(100vh - 76px);top:calc(100svh - 76px);display:flex;padding:4px;border-radius:99px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.seg.on{opacity:1;visibility:visible}
+.seg i{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px #0c22271a,0 3px 10px #0c222729;transition:transform .45s var(--spring),width .45s var(--spring)}
+.seg button{position:relative;min-height:44px;padding:0 19px;border:0;border-radius:99px;background:none;font-weight:500;font-size:16px;letter-spacing:-.01em;white-space:nowrap;transition:transform .3s var(--spring)}
+.seg button[aria-current]{font-weight:600;color:var(--teal)}
+.chs{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.ch{height:170vh;padding:0 max(var(--g),calc((100vw - 1360px)/2))}
+.ch>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;width:min(100%,600px)}
+.ch p{font-size:clamp(18px,1.55vw,22px);line-height:1.45;letter-spacing:-.01em;color:var(--soft);margin-top:20px;max-width:27em}.ch:nth-of-type(2) p{max-width:20em}
+.ch .acts{margin-top:32px;pointer-events:auto}
+.ch.hero{height:150vh}
+
+#atlas{height:100vh;height:100svh;position:relative;padding:0}
+.lay,.card,.tools{position:absolute;pointer-events:auto}
+.lay{left:max(var(--g),calc((100vw - 1360px)/2));top:calc(50% + 26px);transform:translateY(-50%);width:276px}
+.lay h2{font-size:clamp(30px,2.8vw,40px);margin:0 0 18px 4px}
+.lay>div{border-radius:26px;padding:5px 0}
+.lay button{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:0 14px 0 18px;border:0;background:none;font-size:17px;letter-spacing:-.015em;text-align:left}
+.lay button+button::before{content:"";position:absolute;left:46px;right:0;top:0;height:1px;background:var(--line)}
+.lay button i{flex:none;width:15px;height:15px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0c222724}
+.lay button::after{content:"";flex:none;width:52px;height:31px;margin-left:auto;border-radius:99px;background:radial-gradient(circle at 50% 50%,#fff 0 13px,#fff0 13.8px) -10.5px 0/100% 100% no-repeat #5b808752;transition:background-color .25s,background-position .35s var(--spring)}
+.lay button[aria-checked=true]::after{background-color:var(--teal);background-position:10.5px 0}
+.card{right:max(var(--g),calc((100vw - 1360px)/2));top:calc(50% + 26px);transform:translateY(-50%);width:min(340px,31vw);padding:24px;border-radius:32px}
+.card h3{font-size:clamp(25px,2.1vw,30px);line-height:1.12;letter-spacing:-.022em;font-weight:700}
+.card em{display:block;font-style:normal;color:var(--soft);margin-top:6px;font-size:15px}
+.card p{font-size:17px;letter-spacing:-.01em;color:#2b444a;margin:12px 0 20px;line-height:1.45}
+.card .btn{min-height:50px;width:100%}
+.tools{left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:24px;align-items:center;border-radius:99px;padding:9px 10px 9px 26px}
+.tools label{display:grid;grid-template-columns:auto 150px;gap:14px;align-items:center;font-weight:500;font-size:16px}
+.tools div{display:flex;border-radius:99px;background:var(--fill)}
+.tools button{width:52px;height:44px;border:0;border-radius:99px;background:none;font-size:25px;font-weight:400;line-height:1}.tools button:active{background:var(--fill)}
+.tools button+button{position:relative}.tools button+button::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:#3c5a6040}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;--t:linear-gradient(90deg,var(--teal) var(--v,0%),#5b808747 0)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--t)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:24px;border-radius:99px;background:#fff;margin-top:-9px;box-shadow:0 0 0 .5px #0c222730,0 3px 9px #0c222740}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--t)}
+input[type=range]::-moz-range-thumb{width:36px;height:24px;border:0;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px #0c222730,0 3px 9px #0c222740}
+
+.band{padding:clamp(76px,9.5vw,148px) var(--g);position:relative}
+.in{max-width:1360px;margin:auto}
+.lead{font-size:clamp(19px,1.65vw,23px);line-height:1.42;letter-spacing:-.012em;max-width:30em;margin-top:20px;color:var(--soft)}
+.lesson{background:#fff;overflow:hidden}
+.lesson .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;align-items:center}
+.lesson .acts{margin-top:32px}
+.phone{position:relative;width:min(100%,410px);margin:auto;border-radius:66px;padding:13px;background:#0b1518;box-shadow:inset 0 0 0 2px #8fa3a7,inset 0 0 0 5px #26363a,0 40px 80px -20px #0c222766}
+.phone div{border-radius:53px;overflow:hidden;background:#fff;padding-top:50px}
+.phone div::before{content:"";position:absolute;z-index:1;top:24px;left:50%;width:29%;height:31px;border-radius:99px;background:#000;transform:translateX(-50%)}
+.phone img{width:100%;aspect-ratio:39/78;object-fit:cover;object-position:top}
+.sub{background:var(--group);overflow:hidden}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px calc(50% - 50vw) 0;padding:6px max(var(--g),calc((100vw - 1360px)/2)) 40px;scroll-padding-left:max(var(--g),calc((100vw - 1360px)/2));scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail a{flex:none;width:min(80vw,380px);scroll-snap-align:start;text-decoration:none;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -8px #0c222733;transition:transform .4s var(--spring)}
+.rail img{width:100%;aspect-ratio:1;object-fit:cover}
+.rail div{display:flex;align-items:center;gap:14px;min-height:94px;padding:16px 18px 16px 22px}
+.rail h3{flex:1;font-size:21px;line-height:1.18;letter-spacing:-.02em;font-weight:600}
+.get{flex:none;display:grid;place-items:center;min-height:34px;padding:0 18px;border-radius:99px;background:var(--fill);color:var(--teal);font-weight:600;font-size:16px}
+.faq{background:var(--group);padding-top:0;scroll-margin-top:118px}.faq .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:5vw;align-items:start}
+.list{background:#fff;border-radius:30px;overflow:hidden}
+details{position:relative}details+details::before{content:"";position:absolute;left:26px;right:0;top:0;height:1px;background:var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:18px 26px;font-weight:500;font-size:19px;letter-spacing:-.015em;line-height:1.3}
+summary:focus-visible{outline-offset:-4px;border-radius:30px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px;border:solid #7d9398;border-width:0 2.5px 2.5px 0;border-radius:1px;transform:rotate(-45deg);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 60px 24px 26px;color:var(--soft);letter-spacing:-.01em}
+.end{background:#fff}.end .in{display:flex;align-items:center;gap:clamp(22px,3.4vw,52px)}
+.end img{flex:none;width:clamp(96px,13vw,188px);filter:drop-shadow(0 14px 20px #006b7340)}.end .in>div{flex:1}.end h2{font-size:clamp(32px,4vw,58px)}.end .lead{margin-top:12px}.end .btn{min-height:58px;padding:0 34px}
+footer{background:var(--group);padding:clamp(52px,6vw,88px) var(--g) 30px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1.5fr);gap:48px 5vw}
+.fb p{font-size:21px;line-height:1.35;letter-spacing:-.015em;color:var(--soft);max-width:15em;margin-top:14px}.fb .logo{display:inline-flex}.fb .logo img:first-child{width:46px}.fb .logo img:last-child{height:28px}
+footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}footer nav a:hover,.fo a:hover{color:var(--teal)}
+#fmav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-content:start}#fmav h3{grid-column:1/-1}
+.fo{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--soft)}.fo a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+
+@media(max-width:1100px){.lay{width:232px}.tools label{grid-template-columns:auto 100px}.card{width:min(290px,30vw);padding:20px}}
+@media(max-width:1000px){header nav{display:none}.ch:not(.hero)>div{width:38vw}}
+@media(max-width:760px){
+ :root{--nav:58px;--top:10px}
+ header{padding:0 7px 0 15px}header .btn{min-height:44px;padding:0 18px}
+ .band{padding-top:100px}.faq{padding-top:0;scroll-margin-top:92px}
+ .ch>div{justify-content:flex-end;padding-bottom:24px}
+ .ch:not(.hero)>div{padding-bottom:96px;width:100%}
+ .ch p{margin-top:10px;font-size:17px}.ch .acts{margin-top:20px;gap:10px}.ch .btn{flex:1 1 100%}
+ .foto{width:100%;height:70%;background-position:50% 0;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
+ .ch>div::before{content:"";position:absolute;z-index:-1;inset:auto calc(var(--g)*-1) 0;height:56%;background:linear-gradient(#f4f8f800,#f4f8f8f5 42%)}
+ .seg{top:calc(100svh - 72px);width:calc(100% - 2*var(--g));max-width:460px}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}
+ #atlas::before{content:"";position:absolute;inset:auto 0 0;height:350px;background:linear-gradient(#f4f8f800,#f4f8f8 26%)}
+ .lay{left:0;right:0;top:auto;bottom:228px;transform:none;width:auto}
+ .lay h2{display:none}.lay>div{display:flex;gap:8px;overflow-x:auto;padding:4px var(--g);scrollbar-width:none;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+ .lay button{flex:none;width:auto;min-height:44px;padding:0 16px;font-size:15px;font-weight:500;gap:8px;border-radius:99px;background:#ffffffb3;color:var(--soft);box-shadow:0 0 0 .5px #0c222726}.lay button::after,.lay button+button::before{display:none}.lay button i{opacity:.35;width:12px;height:12px}
+ .lay button[aria-checked=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--teal)}.lay button[aria-checked=true] i{opacity:1}
+ .card{left:var(--g);right:var(--g);top:auto;bottom:16px;width:auto;transform:none;height:132px;padding:15px 16px;border-radius:28px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-content:start;overflow:hidden}
+ .card h3{font-size:20px;align-self:center}.card em{display:none}.card p{grid-column:1/-1;font-size:15px;line-height:1.35;margin:7px 0 0}.card .btn{width:auto;min-height:44px;font-size:15px;padding:0 16px;grid-column:2;grid-row:1}
+ .tools{bottom:160px;left:var(--g);right:var(--g);transform:none;gap:14px;padding:5px 6px 5px 18px;background:#fff}
+ .tools label{grid-template-columns:minmax(0,1fr);gap:0;flex:1;font-size:13px;line-height:1.2;padding-top:4px}.tools label input{height:32px}.tools button{width:44px}
+ .lesson .in,.faq .in{grid-template-columns:minmax(0,1fr);gap:36px}
+ .phone{width:min(100%,340px);border-radius:58px}.phone div{border-radius:45px;padding-top:44px}.phone div::before{top:22px;height:27px}
+ .rail{gap:14px}summary{font-size:17px;padding:16px 20px;min-height:60px}details p{padding:0 40px 20px 20px}details+details::before{left:20px}.list{border-radius:26px}
+ .end .in{flex-direction:column;align-items:flex-start}.end .btn{width:100%}.end .in>div,.end .in>a{flex:none;width:100%}
+ footer .in{grid-template-columns:minmax(0,1fr);gap:34px}footer nav:not(#fmav){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}footer nav h3{grid-column:1/-1}
+ .lab{font-size:13px;padding:3px 9px}.lab::before{width:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#dars">Asosiy mazmunga ötiş</a>
+<header class="gl">
+ <a class="logo" href="#top" aria-label="iMedu"><img src="assets/imedu-mono-192.png" alt="" width="36" height="36"><img src="assets/imedu-wordmark.png" alt="iMedu" width="76" height="22"></a>
+ <nav aria-label="Sahifa bölimlari"><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#fan">Fanlar</a><a href="#savollar">Savollar</a></nav>
+ <a class="btn" data-app="">Ilovani oçiş</a>
+</header>
+
+<main id="top">
+<section class="story" id="story" aria-label="Inson tanasi 3D">
+ <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" aria-label="3D inson tanasi. Çap va öng tugmalar bilan aylantiring."></canvas>
+  <div class="foto" id="foto" role="img" aria-label="Erkak portreti: bir yarmi tirik yuz va teri, ikkinçi yarmi boş suyagi va muskullar"></div>
+  <div id="labs" aria-hidden="true"></div><div class="bar" id="bar"></div>
+ </div>
+ <div class="chs">
+  <nav class="segw" aria-label="Tana tizimlari"><div class="seg gl" id="seg"><i></i></div></nav>
+  <section class="ch hero"><div><h1>Tibbiyotni içidan körib örganing</h1><p>iMedu — özbek tilidagi tibbiyot platformasi. Tanani qatlamma-qatlam oçing, söng darsini öqib, testini yeçing.</p><div class="acts"><a class="btn" data-app="">Örganişni boşlaş</a><a class="btn line" href="#atlas">3D tanani oçiş</a></div></div></section>
+  <section class="ch"><div><h2>Muskullar</h2><p>Tanada 600 dan ortiq skelet muskuli bor. Ular birgalikda tana vaznining taxminan 40 foizini taşkil qiladi. Oq qismlari — paylar.</p></div></section>
+  <section class="ch"><div><h2>Skelet</h2><p>Katta odamda odatda 206 ta suyak bor. Ular tanani kötaradi, içki a’zolarni himoya qiladi va qon hujayralarini hosil qiladi.</p></div></section>
+  <section class="ch"><div><h2>Qon tomirlar</h2><p>Yurak tinç holatda minutiga taxminan 5 litr qon haydaydi. Qizil — arteriyalar, kök — venalar.</p></div></section>
+  <section class="ch"><div><h2>Içki a’zolar</h2><p>Har bir a’zo öz örnida va öz şaklida. Ularni ajratib, orqasida nima yotganini köring.</p></div></section>
+  <section class="ch"><div><h2>Miya</h2><p>Tana vaznining 2 foizi, lekin tinç holatda yurak haydagan qonning taxminan 15 foizini oladi.</p></div></section>
+  <section id="atlas" aria-label="3D tanani tekşiriş">
+   <div class="lay"><h2>Endi özingiz oçing</h2><div class="gl" id="lay" role="group" aria-label="Qatlamlar"></div></div>
+   <div class="card gl" id="card" aria-live="polite"></div>
+   <div class="tools gl"><label for="cut">Kesim<input type="range" id="cut" min="0" max="100" value="46"></label><label for="exp">Ajratiş<input type="range" id="exp" min="0" max="100" value="0"></label><div><button type="button" id="zo" aria-label="Uzoqlaştiriş">−</button><button type="button" id="zi" aria-label="Yaqinlaştiriş">+</button></div></div>
+  </section>
+ </div>
+</section>
+
+<section class="band lesson" id="dars"><div class="in">
+ <div><h2>Kördingiz. Endi tuşunib oling.</h2><p class="lead">Har mavzuda sodda xulosa, töliq matn, izohli rasmlar va javobi tuşuntirilgan testlar bor. Hammasi özbek tilida.</p><div class="acts"><a class="btn" data-app="p--topics--03--sections--ch10">Yurak darsini oçiş</a></div></div>
+ <div class="phone"><div><img src="assets/ekran-dars.webp" width="780" height="1600" alt="Ilovada “Yurakning ritmik qözğalişi” darsi" loading="lazy"></div></div>
+</div></section>
+
+<section class="band sub" id="fan"><div class="in">
+ <h2>Birinçi fan: fiziologiya</h2>
+ <p class="lead">Yetti mavzu tayyor, qolganlari yozilmoqda. Keyingi tibbiyot fanlari ham şu yerga qöşiladi.</p>
+ <div class="rail" id="rail" tabindex="0" aria-label="Fiziologiya mavzulari"></div>
+</div></section>
+
+<section class="band faq" id="savollar"><div class="in">
+ <h2>Savollar</h2>
+ <div class="list">
+  <details open><summary>iMedu pullikmi?</summary><p>Hozir veb-ilova bepul va hisob oçmasdan işlaydi. Öqiş tarixingiz şu brauzerda saqlanadi.</p></details>
+  <details><summary>Hozir qaysi fanlar bor?</summary><p>Fiziologiya oçiq. iMedu butun tibbiyotni örganiş uçun qurilmoqda, boşqa fanlar tayyor bölişi bilan qöşiladi.</p></details>
+  <details><summary>Matnlar qaysi darsliklarga tayanadi?</summary><p>Tayyor mavzular Guyton &amp; Hall, Boron &amp; Boulpaep, Costanzo, Netter va Ganong darsliklaridagi faktlar soliştirilib, yangidan yozilgan. Ekspert tekşiruvi hali tugamagan, şuning uçun asosiy darslik bilan birga işlating. iMedu bu naşriyotlar bilan boğliq emas.</p></details>
+  <details><summary>Nega matnda ş, ç, ö, ğ harflari bor?</summary><p>iMedu yangilangan özbek lotin alifbosida yozilgan: ş = sh, ç = ch, ö = o‘, ğ = g‘.</p></details>
+ </div>
+</div></section>
+
+<section class="band end"><div class="in"><img src="assets/imedu-mono-192.png" width="192" height="192" alt="" loading="lazy"><div><h2>Birinçi darsni hozir oçing</h2><p class="lead">Bepul, röyxatdan ötmasdan.</p></div><a class="btn" data-app="p--topics">Mavzularni köriş</a></div></section>
+</main>
+<footer><div class="in">
+ <div class="fb"><a class="logo" href="#top" aria-label="iMedu"><img src="assets/imedu-mono-192.png" alt="" width="36" height="36"><img src="assets/imedu-wordmark.png" alt="iMedu" width="76" height="22"></a><p>Tibbiyotni özbek tilida, içidan körib örganing.</p></div>
+ <nav aria-label="Sahifa"><h3>Sahifa</h3><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#fan">Fanlar</a><a href="#savollar">Savollar</a></nav>
+ <nav aria-label="Fiziologiya" id="fmav"><h3>Fiziologiya</h3></nav>
+ <div class="fo"><p>© 2026 iMedu. Öquv materiali, tibbiy maslahat emas.</p><a href="litsenziya.html">Litsenziyalar</a></div>
+</div></footer>
+
+<script type="module">
+import { tana } from './assets/tana/tana.js';
+const APP='https://shaxriyor696.github.io/DrBek/'; // ilova manzili
+const $=i=>document.getElementById(i), link=h=>APP+(h?'#'+h:'');
+document.querySelectorAll('[data-app]').forEach(a=>a.href=link(a.dataset.app));
+const MAV=['Hujayra','Membrana, nerv va muşak','Yurak','Qon aylaniş','Buyraklar','Qon va immunitet','Nafas oliş'];
+$('fmav').insertAdjacentHTML('beforeend',MAV.map((t,i)=>`<a href="${link('p--topics--0'+(i+1))}">${t}</a>`).join(''));
+$('rail').innerHTML=MAV.map((t,i)=>`<a href="${link('p--topics--0'+(i+1))}"><img src="assets/mavzu-0${i+1}.webp" width="560" height="560" alt="" loading="lazy"><div><h3>${t}</h3><span class="get">Oçiş</span></div></a>`).join('');
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, cv=$('cv'), stage=$('stage'), chs=[...document.querySelectorAll('.chs>section')];
+const off={teri:0,muskul:0,suyak:0,arteriya:0,vena:0,azo:0,yurak:0,miya:0}, all={teri:0,muskul:1,suyak:1,arteriya:1,vena:1,azo:1,yurak:1,miya:1};
+// Sahnalar: m = telefon uçun özgarişlar
+const K=[
+ {y:1.27,h:.66,yaw:-.35,sx:.235,ex:0,vis:{...all},m:{h:.8,sy:.04}},
+ {y:1.25,h:.9,yaw:-.45,sx:.22,ex:0,vis:{...all},m:{y:1.22,h:1.15,sy:.1}},
+ {y:1.2,h:1.3,yaw:.45,sx:.19,ex:.0,vis:{...off,suyak:1,teri:.16},m:{y:.87,h:2.5,sy:.13}},
+ {y:1.2,h:1.06,yaw:-.25,sx:.2,ex:0,pulse:1,vis:{...off,arteriya:1,vena:1,yurak:1,teri:.16},m:{y:1.22,h:1.6,sy:.1}},
+ {y:1.14,h:1.2,yaw:.38,sx:.19,ex:.62,vis:{...off,azo:1,yurak:1,teri:.1},m:{y:1.14,h:1.8,sy:.12}},
+ {y:1.59,h:.4,yaw:.85,sx:.19,ex:.03,vis:{...off,miya:1,teri:.12},m:{h:.54,sy:.12}},
+ {y:1.18,h:1.5,yaw:-.3,sx:0,sy:0,ex:0,vis:{...all},m:{y:1.1,h:2.05,sy:.1},ui:1}];
+const BOSH=1.745; // boş tepasi (m)
+const LB={3:[['yurak',/^wall of .*ventricle/i,'Yurak'],['yurak',/^arch of aorta/i,'Aorta yoyi'],['yurak',/^superior vena cava/i,'Yuqori kovak vena'],['arteriya',/left common carotid/i,'Uyqu arteriyasi']],
+ 4:[['azo',/^trachea/i,'Traxeya'],['azo',/segment (VIII|V)$/i,'Jigar'],['azo',/^stomach/i,'Oşqozon'],['azo',/inferior lobe of left lung/i,'Öpka'],['azo',/^spleen/i,'Taloq'],['azo',/left kidney/i,'Buyrak'],['azo',/^transverse colon/i,'Yöğon içak'],['azo',/^left testis/i,'Moyak'],['yurak',/^wall of .*ventricle/i,'Yurak']],
+ 5:[['miya',/cerebellum/i,'Miyaça'],['miya',/left occipital lobe/i,'Ensa bölagi'],['miya',/left middle frontal gyrus/i,'Peşona bölagi'],['miya',/left middle temporal gyrus/i,'Çakka bölagi']]};
+const LAY=[['muskul','Muskullar','#d35a4e'],['suyak','Skelet','#d3bd8c'],['tomir','Qon tomirlar','#4f80e8',['arteriya','vena']],['azo','Içki a’zolar','#e08a5a',['azo','yurak']],['miya','Miya','#dc9a86'],['teri','Teri','#c98f72']];
+
+let ready=0,T=null,cur=null,drag=0,tilt=0,zoom=1,sel=null,quiz=null,first=0,seen=true,lastT=0,slow=0,dpr=Math.min(devicePixelRatio||1,innerWidth<760?1.75:2),mx=0;
+const on={...all}, mob=()=>innerWidth<=760;
+$('lay').insertAdjacentHTML('beforeend',LAY.map(l=>`<button type="button" role="switch" aria-checked="${!!on[(l[3]||[l[0]])[0]]}" style="--c:${l[2]}"><i></i>${l[1]}</button>`).join(''));
+[...$('lay').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{const g=LAY[i][3]||[LAY[i][0]],v=on[g[0]]?0:1;g.forEach(s=>on[s]=v&&s==='teri'?.6:v);b.setAttribute('aria-checked',!!v)});
+
+// Qaysi sahnadamiz: 0..6 (kasr bilan)
+const where=()=>{const y=scrollY+innerHeight*.0;let p=0;for(let i=0;i<chs.length;i++){const t=chs[i].offsetTop+$('story').offsetTop,h=chs[i].offsetHeight;if(y>=t-1)p=i+Math.min(1,Math.max(0,(y-t)/h))}return Math.min(6,p)};
+const ease=x=>x*x*(3-2*x), mix=(a,b,t)=>a+(b-a)*t;
+let nt=.1;const navh=()=>{const b=document.querySelector('header').getBoundingClientRect().bottom;nt=(b+(mob()?14:22))/stage.clientHeight};addEventListener('resize',navh);navh();
+// Har sahnada boş tepasi navbar ostidan boşlanadi: kamera kerak bölsa kötariladi
+const scene=i=>{let k={sy:0,pulse:0,...K[i]};if(mob())k={...k,sx:0,...k.m};else k.h*=Math.min(1.7,Math.max(1,1.4*stage.clientHeight/stage.clientWidth));k.y=Math.max(k.y,BOSH-k.h*(.5-k.sy-nt));return k};
+const target=p=>{const i=Math.floor(p),f=p-i,t=ease(Math.min(1,Math.max(0,(f-.5)/.5))),a=scene(i),b=scene(Math.min(6,i+1)),s={vis:{}};
+ for(const k of['y','h','yaw','sx','sy','ex','pulse'])s[k]=mix(a[k],b[k],t);for(const k in off)s.vis[k]=mix(a.vis[k],b.vis[k],t);
+ s.xs=s.xm=s.cut=9;if(i===1){const w=Math.min(1,t/.87);s.xm=w>0?mix(.62,-.62,w):9;s.vis=t<.87?{...a.vis}:Object.fromEntries(Object.keys(off).map(k=>[k,mix(a.vis[k],b.vis[k],(t-.87)/.13)]))}
+ const u=i>=6?1:i===5?t:0;if(u>0){for(const k in off)s.vis[k]=mix(a.vis[k],on[k],i>=6?1:t);const c=+$('cut').value/100;s.cut=mix(.16,-.1,c*u);if(c<.01)s.cut=9;s.ex=mix(i>=6?0:a.ex,$('exp').value/100,u)}
+ s.ui=u;return s};
+
+const SEG=['Muskul','Skelet','Tomir','A’zolar','Miya'],seg=$('seg');let segN=-1;
+seg.insertAdjacentHTML('beforeend',SEG.map(x=>`<button type="button">${x}</button>`).join(''));
+const segB=[...seg.querySelectorAll('button')];segB.forEach((b,i)=>b.onclick=()=>scrollTo({top:$('story').offsetTop+chs[i+1].offsetTop+chs[i+1].offsetHeight*.2}));
+const setSeg=p=>{const n=p>.62&&p<5.75?Math.min(4,Math.max(0,Math.floor(p+.25)-1)):-1;if(n===segN)return;segN=n;seg.classList.toggle('on',n>=0);if(n<0)return;segB.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const b=segB[n],k=seg.querySelector('i');k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft}px)`};addEventListener('resize',()=>segN=-1);
+for(const e of[$('cut'),$('exp')]){const f=()=>e.style.setProperty('--v',e.value+'%');e.addEventListener('input',f);f()}
+const labs=$('labs');let labFor=-1,lb=[];
+const setLabs=i=>{if(labFor===i)return;labFor=i;labs.innerHTML='';lb=(LB[i]||[]).map(([s,r,t])=>{const p=T.parts.find(p=>p.s===s&&r.test(p.en));if(!p)return null;const e=document.createElement('div');e.className='lab';e.textContent=t;labs.append(e);return{e,p}}).filter(Boolean)};
+
+function frame(t){requestAnimationFrame(frame);if(!T||!seen)return;
+ const dt=Math.min(.05,(t-lastT)/1000||.016);lastT=t;const p=where(),g=target(p),ts=t/1000;
+ const w=Math.round(stage.clientWidth*dpr),h=Math.round(stage.clientHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ g.yaw+=drag+(calm?0:Math.sin(ts*.35)*.16*(1-g.ui*.75)+mx*.12*(1-g.ui));g.pitch=tilt;g.h/=g.ui?mix(1,zoom,g.ui):1;
+ if(sel&&g.ui&&zoom>1.05)g.y=mix(g.y,sel.c[1],Math.min(1,(zoom-1)*.9));
+ if(p<1.1){const k=Math.min(1,Math.max(0,(p-.16)/.2));$('foto').style.opacity=1-k;$('foto').style.transform=`scale(${1+p*.12+(calm?0:Math.sin(ts*.9)*.0025)}) translateX(${calm?0:mx*-.5}%)`}$('foto').style.visibility=p<.4?'visible':'hidden';cv.style.opacity=ready?Math.min(1,Math.max(0,(p-.3)/.16)):0;
+ const q=calm||!cur?1:1-Math.exp(-dt*7);if(!cur)cur=structuredClone(g);
+ for(const k in g)if(k==='vis')for(const s in g.vis)cur.vis[s]=mix(cur.vis[s],g.vis[s],q);else cur[k]=((k==='cut'||k==='xs'||k==='xm')&&(g[k]>5||cur[k]>5))?g[k]:mix(cur[k],g[k],q);
+ setSeg(p);T.sel=sel&&g.ui>.5?sel.s:null;T.draw(cur,ts);
+ const n=Math.round(p),near=Math.abs(p-Math.floor(p));const li=LB[Math.floor(p)]&&near<.5?Math.floor(p):-1;if(li!==labFor&&lb.length)lb.forEach(l=>l.e.style.opacity=0);if(li>=0)setLabs(li);
+ if(li>=0&&li===labFor){const W=stage.clientWidth,H=stage.clientHeight;const pts=lb.map(l=>{const[x,y]=T.project(l.p,cur.ex);return{l,x:x*W,y:y*H}});const cx=pts.reduce((a,o)=>a+o.x,0)/pts.length;
+  for(const sd of[0,1]){const c=pts.filter(o=>(o.x<cx?0:1)===sd).sort((a,b)=>a.y-b.y);let py=-99;for(const o of c){const yy=Math.max(o.y-14,py+(mob()?26:36));py=yy;const e=o.l.e,g2=mob()?26:54,ww=e.offsetWidth;e.className='lab'+(sd?'':' l');let x=sd?o.x+g2:o.x-g2-ww;x=Math.max(8,Math.min(W-ww-8,x));e.style.transform=`translate(${x}px,${yy}px)`;e.style.opacity=near<.45?1:0}}}
+ document.querySelectorAll('.chs>.ch>div').forEach((d,i)=>{const a=p-i;d.style.opacity=i===0?Math.max(0,1-Math.max(0,a-.16)*5.5):Math.max(0,Math.min(1,(a+.12)*7,(.72-a)*6))});
+ $('atlas').style.opacity=Math.max(0,(g.ui-.75)*4);$('atlas').style.visibility=g.ui>.7?'visible':'hidden';
+ slow=dt>.03?slow+1:Math.max(0,slow-1);if(slow>45&&dpr>1){dpr=Math.max(1,dpr-.35);slow=0}
+}
+
+// Karta, tanlaş va oyun
+const side=p=>/^right|\bright\b/i.test(p.en)?'Öng':/^left|\bleft\b/i.test(p.en)?'Çap':'';
+const paint=()=>T.flag((s,i)=>sel&&sel.s===s&&(sel.i===i||(quiz&&T.meta.sys[s].parts[i][5]===sel.l))?1:0);
+const show=p=>{sel=p;const[n,d,,tp]=T.meta.lugat[p.l];$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">Darsini öqiş</a>`:'<button type="button" class="btn">Meni sina</button>');
+ const c=$('card');c.querySelector('h3').textContent=n;c.querySelector('em').textContent=(side(p)?side(p)+' tomon · ':'')+p.en;c.querySelector('p').textContent=d;const b=c.querySelector('button');if(b)b.onclick=play;paint()};
+const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML='<h3>Istalgan qismni bosing</h3><p>Nomi va vazifasi şu yerda çiqadi. Yoki bilimingizni sinab köring: biz aytamiz, siz tanadan topasiz.</p><button type="button" class="btn">Meni sina</button>';$('card').querySelector('button').onclick=play};
+const GOAL=['Jigar','Taloq','Buyrak','Son suyagi','Deltasimon muskul','Oşqozon','Kurak suyagi','Aorta','Siydik pufagi (qovuq)','Tizza qopqoği'];
+const sysOn=s=>{LAY.forEach((l,i)=>{if((l[3]||[l[0]]).includes(s)&&!on[s])$('lay').querySelectorAll('button')[i].click()})};
+function play(){quiz={list:GOAL.slice().sort(()=>Math.random()-.5).slice(0,5),n:0,ok:0};ask()}
+function ask(){sel=null;paint();if(quiz.n>=5){const k=quiz.ok;$('card').innerHTML=`<h3>${k} / 5 topdingiz</h3><p>${k===5?'Ajoyib. Endi darslarga öting.':'Qatlamlarni oçib, yana bir bor urinib köring.'}</p><button type="button" class="btn">Qaytadan</button>`;quiz=null;$('card').querySelector('button').onclick=play;return}
+ const g=quiz.list[quiz.n];T.parts.filter(p=>T.meta.lugat[p.l][0]===g).slice(0,1).forEach(p=>sysOn(p.s));
+ $('card').innerHTML=`<h3>Toping: ${g}</h3><em>${quiz.n+1} / 5</em><p>Tanani aylantiring, ustki qatlamlarni oling yoki kesimni suring, söng a’zoni bosing.</p><button type="button" class="btn">Körsating</button>`;$('card').querySelector('button').onclick=()=>judge(null)}
+function judge(p){const g=quiz.list[quiz.n],ok=p&&T.meta.lugat[p.l][0]===g,r=ok?p:T.parts.find(q=>T.meta.lugat[q.l][0]===g);if(ok)quiz.ok++;sel=r;paint();if(!ok&&r.s!=='muskul'&&+$('cut').value<55){$('cut').value=60;$('cut').dispatchEvent(new Event('input'))}
+ $('card').innerHTML=`<h3>${ok?'Töğri!':'Mana şu yerda'}</h3><em></em><p></p><button type="button" class="btn">Keyingisi</button>`;$('card').querySelector('em').textContent=g+(p&&!ok?' · siz bosdingiz: '+T.meta.lugat[p.l][0]:'');$('card').querySelector('p').textContent=T.meta.lugat[r.l][1];$('card').querySelector('button').onclick=()=>{quiz.n++;ask()};quiz.wait=1}
+
+let dn=null;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1});
+cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,d:drag,t:tilt,m:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m=Math.max(dn.m,Math.hypot(dx,dy));drag=dn.d+dx*.008;if(e.pointerType==='mouse')tilt=Math.max(-.6,Math.min(.6,dn.t+dy*.004))});
+cv.addEventListener('pointercancel',()=>dn=null);
+cv.addEventListener('pointerup',e=>{if(!dn)return;const m=dn.m;dn=null;if(m>7||!T||!cur||cur.ui<.9)return;const r=cv.getBoundingClientRect(),p=T.pick(cur,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);if(quiz){if(p&&!sel)judge(p)}else p?show(p):intro()});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.15,ArrowRight:.15}[e.key];if(k){drag+=k;e.preventDefault()}});
+const zm=k=>zoom=Math.max(.8,Math.min(4.5,zoom*k));$('zi').onclick=()=>zm(1.35);$('zo').onclick=()=>zm(1/1.35);
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
+
+try{T=await tana(cv,{base:'assets/tana/',lite:mob(),onProgress:f=>$('bar').style.width=f*100+'%'});cv.style.opacity=0;requestAnimationFrame(frame);await T.ready;intro();ready=1;$('bar').style.opacity=0;if(calm)T.still=true}
+catch(e){console.error(e);T=null;$('foto').style='';document.documentElement.classList.add('no3d');$('bar').remove()}
+</script>
+</body>
+</html>
