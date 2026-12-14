@@ -7,7 +7,7 @@ precision highp float;precision highp int;precision highp sampler2D;precision hi
 const VS = COMMON + `
 layout(location=0) in uvec4 aP;layout(location=1) in vec2 aO;layout(location=2) in vec4 aX;layout(location=3) in vec3 aQ;
 uniform sampler2D uT;uniform vec3 uMin;uniform float uExt,uEx,uBreath;uniform vec2 uBeat;uniform mat4 uVP,uSM;uniform int uSys;
-out vec3 vP,vN,vW,vQ;out vec3 vX;flat out int vId;flat out float vSt;
+invariant gl_Position;out vec3 vP,vN,vW,vQ;out vec3 vX;flat out int vId;flat out float vSt;
 vec3 live(vec3 p){
  float m=smoothstep(1.02,1.2,p.y)*(1.-smoothstep(1.34,1.5,p.y))*(1.-smoothstep(.125,.17,abs(p.x)));
  p.z+=uBreath*m*.0065*smoothstep(-.06,.09,p.z);p.x+=uBreath*m*.028*p.x;
@@ -91,7 +91,7 @@ void main(){
  float nv=max(dot(n,V),.02);
  // --- yoruğlik ---
  vec3 L=uKey;float nl=dot(n,L),sh=1.;
- if(uShOn>0.){vec4 s=uSM*vec4(vW+N*.0022,1.);vec3 q=s.xyz*.5+.5;float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.283;sh=0.;for(int i=0;i<10;i++){float f=(float(i)+.5)/10.,g=a+float(i)*2.4;sh+=texture(uS,vec3(q.xy+vec2(cos(g),sin(g))*sqrt(f)*.0052,q.z-.0011));}sh/=10.;}
+ if(uShOn>0.){vec4 s=uSM*vec4(vW+N*.0022,1.);vec3 q=s.xyz*.5+.5;float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.283;sh=0.;for(int i=0;i<TAP;i++){float f=(float(i)+.5)/float(TAP),g=a+float(i)*2.4;sh+=texture(uS,vec3(q.xy+vec2(cos(g),sin(g))*sqrt(f)*.0052,q.z-.0011));}sh/=float(TAP);}
  vec3 w=vec3(.42,.16,.1)*sss;vec3 df=clamp((nl+w)/((1.+w)*(1.+w)),0.,1.)*mix(vec3(sh),vec3(1.),vec3(.16,.04,.02)*sss);
  vec3 bn=normalize(mix(n,N,.35));vec3 vn=uR*bn;float up=bn.y*.5+.5;
  vec3 amb=mix(vec3(.15,.125,.115),vec3(.36,.39,.43),up)+vec3(.34,.42,.48)*pow(max(dot(vn,normalize(vec3(.9,.15,.25))),0.),1.4)*.55+vec3(.3)*max(vn.z,0.)*.5;
@@ -123,15 +123,21 @@ function noise(n) {
   for (let z = 0, o = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, o += 4) { const q = (a, b) => Math.max(0, Math.min(255, ((a - b) * n / 2 / 80 + .5) * 255)); gr[o] = q(at(x + 1, y, z), at(x - 1, y, z)); gr[o + 1] = q(at(x, y + 1, z), at(x, y - 1, z)); gr[o + 2] = q(at(x, y, z + 1), at(x, y, z - 1)); gr[o + 3] = 255; }
   return [out, gr];
 }
+// şovqin alohida oqimda hisoblanadi
+const bgNoise = (n) => new Promise((ok) => { try { const w = new Worker(URL.createObjectURL(new Blob([`onmessage=e=>postMessage((${noise})(e.data))`], { type: 'text/javascript' }))); w.onmessage = (e) => { w.terminate(); ok(e.data); }; w.onerror = () => ok(noise(n)); w.postMessage(n); } catch { ok(noise(n)); } });
+
 export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
   const gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) throw new Error('webgl2');
   await Dec.ready;
-  const prog = (vs, fs) => { const pr = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(pr, h); }
-    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); const u = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const q = gl.getActiveUniform(pr, i).name; u[q] = gl.getUniformLocation(pr, q); } return { pr, u }; };
-  const PM = prog(VS, FS), PD = prog(VS, FD), PK = prog(VS, FP);
-  const meta = await (await fetch(base + 'tana.json')).json();
-  const [tn, tg] = noise(64).map((d) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 64, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_3D); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t; });
+  // şeyderlar parallel yiğiladi, sahifa shu payt qotmaydi
+  const px = gl.getExtension('KHR_parallel_shader_compile'), mk = (vs, fs) => { const pr = gl.createProgram(); pr.sh = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s.replace('precision highp float;', `precision highp float;\n#define TAP ${lite ? 6 : 10}\n`)); gl.compileShader(h); gl.attachShader(pr, h); return h; }); gl.linkProgram(pr); return pr; };
+  const prog = async (pr) => { while (px && !gl.isContextLost() && !gl.getProgramParameter(pr, px.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) + pr.sh.map((h) => gl.getShaderInfoLog(h)).join()); const u = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const q = gl.getActiveUniform(pr, i).name; u[q] = gl.getUniformLocation(pr, q); } return { pr, u }; };
+  const [PM, PD, PK] = await Promise.all([mk(VS, FS), mk(VS, FD), mk(VS, FP)].map(prog));
+  const meta = await (await fetch(base + 'tana.json?v=3')).json();
+  if (lite) for (const s in meta.sys) Object.assign(meta.sys[s], meta.sys[s].l);
+  const [tn, tg] = (await bgNoise(64)).map((d) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 64, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_3D); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t; });
   const SZ = lite ? 1024 : 2048, ts = gl.createTexture(), fs = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, ts); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SZ, SZ, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
   for (const [a, b] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
   gl.bindFramebuffer(gl.FRAMEBUFFER, fs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, ts, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
@@ -147,7 +153,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
       d.set([...E[i].e, 0], i * 4); d.set([...hx(m[0]).map((x) => x * j), m[2]], (w + i) * 4); d.set([...p[7], m[3]], (2 * w + i) * 4); d.set([...hx(m[1]), m[4]], (3 * w + i) * 4); d.set([m[5], m[6], m[7], m[8]], (4 * w + i) * 4); }); return d; };
   const up = (g) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, g.n, 5, 0, gl.RGBA, gl.FLOAT, g.d); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); };
   const load = async (s) => {
-    const m = meta.sys[s], rs = await fetch(base + s + '.bin'); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
+    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=3' : '.bin?v=3')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
     for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
     const b = new Uint8Array(await new Blob(ch).arrayBuffer()); let o = 0;
     const v = new Uint8Array(m.v * 8), n = new Uint8Array(m.v * 8), x = new Uint8Array(m.i * 4);
@@ -177,12 +183,16 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
     gl.uniform1f(u.uHi, (skin ? st.xs : s === 'muskul' ? st.xm : 9) ?? 9); gl.uniform1f(u.uLo, (s === 'miya' && (st.vis.muskul ?? 0) < .5) || (s === 'azo' && (st.vis.muskul ?? 0) < .5 && (st.vis.suyak ?? 0) < .5) ? -8 : -9); gl.uniform1f(u.uVis, skin ? 1 : v); gl.uniform1f(u.uCut, st.cut); gl.uniform1i(u.uSys, k); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.bindVertexArray(g.a); };
   const solid = (st, s) => S[s] && (st.vis[s] ?? 0) > (s === 'teri' ? .95 : .01), go = (s) => gl.drawElements(gl.TRIANGLES, S[s].i, gl.UNSIGNED_INT, 0);
   let fr = 0;
-  api.draw = (st, t) => { const w = cv.width, h = cv.height, c = cam(st, w, h); api.VP = c.VP; gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
-    if (!lite || fr++ % 2 === 0 || !api.SM) { api.SM = c.SM; gl.bindFramebuffer(gl.FRAMEBUFFER, fs); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); common(PD, st, c.SM, t); order.forEach((s, k) => { if (solid(st, s)) { set(PD, s, k, st); go(s); } }); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); common(PM, st, c.VP, t); const u = PM.u;
+  // tez: harakat paytida soya har uçinçi kadrda yangilanadi
+  api.draw = (st, t, tez) => { const w = cv.width, h = cv.height, c = cam(st, w, h); api.VP = c.VP; gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+    if (!tez || !api.SM || fr++ % 3 === 0) { api.SM = c.SM; gl.bindFramebuffer(gl.FRAMEBUFFER, fs); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); common(PD, st, c.SM, t); order.forEach((s, k) => { if (solid(st, s)) { set(PD, s, k, st); go(s); } }); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // avval faqat çuqurlik: keyin har nuqta bir martagina böyaladi
+    gl.colorMask(false, false, false, false); common(PD, st, c.VP, t); order.forEach((s, k) => { if (solid(st, s)) { set(PD, s, k, st); go(s); } }); gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
+    common(PM, st, c.VP, t); const u = PM.u;
     gl.uniformMatrix3fv(u.uR, false, c.R); gl.uniform3fv(u.uEye, c.e); gl.uniform3fv(u.uKey, c.key); gl.uniformMatrix4fv(u.uSM, false, api.SM); gl.uniform1i(u.uS, 2); gl.uniform1i(u.uG, 3); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_3D, tg); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ts); gl.uniform1f(u.uShOn, 1); gl.uniform1f(u.uTime, t); gl.uniform1i(u.uOnly, 0); gl.uniform1f(u.uShell, 0);
     for (const s of ['muskul', 'teri', 'suyak', 'azo', 'yurak', 'arteriya', 'vena', 'miya']) if (solid(st, s)) { set(PM, s, order.indexOf(s), st); gl.uniform1f(u.uFlow, s === 'arteriya' || s === 'vena' ? st.pulse : 0); go(s); }
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.depthFunc(gl.LESS); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     const v = st.vis.teri ?? 0; if (S.teri && v > .01 && v <= .95) { gl.enable(gl.CULL_FACE); set(PM, 'teri', 0, { ...st, cut: 9, xs: 9 }); gl.uniform1f(u.uShell, Math.min(v, .45)); go('teri'); gl.uniform1f(u.uShell, 0); gl.disable(gl.CULL_FACE); }
     if (api.sel && solid(st, api.sel)) { gl.uniform1i(u.uOnly, 1); gl.depthFunc(gl.GREATER); set(PM, api.sel, order.indexOf(api.sel), st); go(api.sel); gl.depthFunc(gl.LESS); }
     gl.depthMask(true); };
