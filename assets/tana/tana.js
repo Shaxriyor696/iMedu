@@ -1,4 +1,4 @@
-// iMedu 3D tana. Modellar: BodyParts3D (CC BY 4.0), öpka şu model kökrak qafasidan tiklangan.
+// iMedu 3D tana. Modellar: BodyParts3D (CC BY 4.0), öpka şu model kökrak qafasidan tiklangan. Miya: studyforrest MRT (PDDL).
 import { MeshoptDecoder as Dec } from './meshopt_decoder.module.js';
 const COMMON = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;precision highp sampler3D;precision highp sampler2DShadow;
@@ -23,7 +23,7 @@ const CLIP = `in vec3 vP,vN,vW,vQ;in vec3 vX;flat in int vId;flat in float vSt;
 uniform float uVis,uLo,uHi,uCut;uniform sampler3D uN;uniform sampler2D uT;uniform int uSys;
 // boş kesimdan keyinroq qoladi: avval tana oçiladi, yuz butun turadi
 float cutZ(){return uCut+(vP.y>1.475?.085:0.);}
-bool gone(){if(uSys==3&&uLo>-8.5&&vP.y>1.478)return true;if(uSys==6&&uLo>-8.5&&abs(texelFetch(uT,ivec2(vId,1),0).a-.46)<.005)return true;if(vP.x<uLo||vP.x>uHi||vW.z>cutZ())return true;return uVis<.999&&texture(uN,vP*5.).r*.8+texture(uN,vP*21.).g*.2>uVis;}
+bool gone(){if(uSys==3&&uLo>-8.5&&vP.y>1.478)return true;if(uSys==6&&uLo>-8.5&&abs(texelFetch(uT,ivec2(vId,1),0).a-.445)<.02)return true;if(vP.x<uLo||vP.x>uHi||vW.z>cutZ())return true;return uVis<.999&&texture(uN,vP*5.).r*.8+texture(uN,vP*21.).g*.2>uVis;}
 `;
 const FD = COMMON + CLIP + `void main(){if(gone())discard;}`;
 const FP = COMMON + CLIP + `uniform int uPick;out vec4 o;void main(){if(gone())discard;o=vec4(float(uPick)/255.,float(vId&255)/255.,float(vId>>8)/255.,1.);}`;
@@ -79,6 +79,18 @@ void main(){
  else if(cap&&kind==2.){vec4 w=texture(uN,p*70.);float tr=smoothstep(.05,.3,w.b);c=mix(lin(vec3(.80,.66,.50)),lin(vec3(.42,.17,.12)),tr*.85);H=-tr*.0012;ro=.5;}
  else if(cap){c*=.8+.3*mid;vec4 w=texture(uN,p*30.);c=mix(c,c2,.35*smoothstep(.5,.8,w.r));}
  if(kind==2.&&!cap){float po=smoothstep(.6,.86,texture(uN,p*135.).g);c*=1.-po*.16;G+=G3(p,24.)*.0002;c=mix(c,lin(vec3(.50,.31,.19)),smoothstep(.05,.55,cav)*.6+smoothstep(.45,.1,ao)*.3);c=mix(c,lin(vec3(.93,.87,.74)),smoothstep(.12,.5,-cav)*.5);}
+ if(fib<-.5){ // miya: pöstloq (-2) va miyaça (-1)
+  vec3 q=vec3(abs(p.x)/.000975,(p.z*1000.+31.91)/.975+18.09,(p.y*1000.-1641.6)/.975+46.6);q.y-=.3*q.x;q.z+=.1*q.x;float th=atan(q.z,-q.y),rq=length(q.yz),w=th*7.5+.5*sin(q.x*.09+th*2.)+.35*sin(q.x*.21-th*3.1);
+  if(fib>-1.5){if(cap){float b=abs(fract(w)-.5)*2.,b2=abs(fract(w*3.)-.5)*2.;c=mix(lin(vec3(.66,.50,.46)),lin(vec3(.90,.85,.77)),max(smoothstep(13.,10.,rq),max(smoothstep(.72,.9,b)*smoothstep(34.,26.,rq),smoothstep(.8,.95,b2)*smoothstep(8.,14.,rq)*smoothstep(30.,18.,rq)*.5)));}
+   else{float f=(w+(mid-.5)*.3+(big-.5)*.5)*3.,g=abs(fract(f)-.5)*2.,k=smoothstep(.45,.12,fwidth(w)*3.);g=smoothstep(.0,.55,g);H+=(g-1.)*.00036*k;c*=mix(.86,mix(.6+.25*fin,1.04,g),k);c=mix(c,c*vec3(1.05,.82,.78),(1.-g)*k*.6);}}
+  else if(fib<-2.5){if(cap){c=lin(vec3(.90,.85,.77))*(.94+.1*mid);ro=.45;}}
+  else if(cap){c=lin(vec3(.66,.50,.46))*(.92+.16*mid);ro=.45;}
+  else{float d=smoothstep(.12,.85,max(cav,0.));c=mix(c,lin(vec3(.62,.34,.30)),d*.5);c*=mix(1.06,.8,d);
+   #ifndef TEZ
+   float w1=N3(p*9.)*.5,a=1.-abs(2.*texture(uN,p*23.+w1).r-1.),b=1.-abs(2.*texture(uN,p*52.+w1*1.7+.3).r-1.),k=smoothstep(.0007,.00015,length(dFdx(vW)));
+   c=mix(c,lin(vec3(.66,.22,.20)),(smoothstep(.955,.995,a)*.34+smoothstep(.95,.995,b)*.2)*k*smoothstep(.35,.6,big+d*.3));
+   #endif
+  }}
  #ifndef TEZ
  if(ves>0.&&!cap){float w=N3(p*3.)*.35;float r1=1.-abs(2.*texture(uN,p*7.5+w).r-1.),r2=1.-abs(2.*texture(uN,p*19.+w*2.+.3).r-1.);
   float k1=smoothstep(.93,.985,r1),k2=smoothstep(.9,.985,r2)*.6;vec3 vc=mix(lin(vec3(.50,.07,.07)),lin(vec3(.24,.15,.27)),step(.5,N3(p*2.1+.7)));c=mix(c,vc,clamp(k1+k2,0.,1.)*ves*.72);H+=(k1*.0007+k2*.0002)*ves;}
@@ -101,7 +113,7 @@ void main(){
  float nv=max(dot(n,V),.02);
  // --- yoruğlik ---
  vec3 L=uKey;float nl=dot(n,L),sh=1.;
- if(uShOn>0.){vec4 s=uSM*vec4(vW+N*.0022,1.);vec3 q=s.xyz*.5+.5;float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.283;sh=0.;for(int i=0;i<TAP;i++){float f=(float(i)+.5)/float(TAP),g=a+float(i)*2.4;sh+=texture(uS,vec3(q.xy+vec2(cos(g),sin(g))*sqrt(f)*.0052,q.z-.0011));}sh/=float(TAP);}
+ if(uShOn>0.){vec4 s=uSM*vec4((cap?p+(vW-vP):vW)+N*.0022,1.);vec3 q=s.xyz*.5+.5;float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.283;sh=0.;for(int i=0;i<TAP;i++){float f=(float(i)+.5)/float(TAP),g=a+float(i)*2.4;sh+=texture(uS,vec3(q.xy+vec2(cos(g),sin(g))*sqrt(f)*.0052,q.z-.0011));}sh/=float(TAP);}
  vec3 w=vec3(.42,.16,.1)*sss;vec3 df=clamp((nl+w)/((1.+w)*(1.+w)),0.,1.)*mix(vec3(sh),vec3(1.),vec3(.16,.04,.02)*sss);
  vec3 bn=normalize(mix(n,N,.35));vec3 vn=uR*bn;float up=bn.y*.5+.5;
  vec3 amb=mix(vec3(.15,.125,.115),vec3(.36,.39,.43),up)+vec3(.34,.42,.48)*pow(max(dot(vn,normalize(vec3(.9,.15,.25))),0.),1.4)*.55+vec3(.3)*max(vn.z,0.)*.5;
@@ -147,7 +159,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
   const prog = async (pr) => { while (px && !gl.isContextLost() && !gl.getProgramParameter(pr, px.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) + pr.sh.map((h) => gl.getShaderInfoLog(h)).join()); const u = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const q = gl.getActiveUniform(pr, i).name; u[q] = gl.getUniformLocation(pr, q); } return { pr, u }; };
   const [PM, PD, PK, PF] = await Promise.all([mk(VS, FS), mk(VS, FD), mk(VS, FP), ...(lite ? [mk(VS, FS.replace('precision highp float;', 'precision highp float;\n#define TEZ 1\n'))] : [])].map(prog));
-  const meta = await (await fetch(base + 'tana.json?v=5')).json();
+  const meta = await (await fetch(base + 'tana.json?v=6')).json();
   if (lite) for (const s in meta.sys) Object.assign(meta.sys[s], meta.sys[s].l);
   const [tn, tg] = (await bgNoise(64)).map((d) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 64, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_3D); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t; });
   const SZ = lite ? 1024 : 2048, ts = gl.createTexture(), fs = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, ts); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SZ, SZ, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
@@ -156,7 +168,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
   const S = {}, order = ['teri', 'suyak', 'yurak', 'azo', 'arteriya', 'vena', 'miya', 'muskul'];
   const total = order.reduce((a, s) => a + meta.sys[s].b.reduce((x, y) => x + y) + (lite ? meta.sys[s].b2 : 0), 0); let got = 0;
   const api = { meta, S, order, parts: order.flatMap((s) => meta.sys[s].parts.map((p, i) => ({ s, i, en: p[0], c: p.slice(1, 4), r: p[4], l: p[5] }))) };
-  const grp = (p) => { const m = meta.sys[p.s].parts[p.i][6], sd = p.c[0] < 0 ? 'o' : 'ç'; return p.s === 'yurak' ? 'y' : p.s === 'miya' && p.c[2] > .035 ? 'kz' + sd : p.s !== 'azo' ? 0 : m === 12 || m === 13 ? 'j' : m === 18 || (m === 19 && Math.abs(p.c[0]) > .016) ? 'p' + sd : /testis|epididymis|deferent|seminal|penis|prostate|urethra|bladder$/i.test(p.en) ? 'r' : m === 15 ? 'i' : m === 16 ? 'k' : 0; };
+  const grp = (p) => { const m = meta.sys[p.s].parts[p.i][6], sd = p.c[0] < 0 ? 'o' : 'ç'; if (p.s === 'miya' && m >= 33 && m !== 37 && m !== 38) return m === 34 ? 'mc' : m === 35 ? 'mo' : 'my' + sd; return p.s === 'yurak' ? 'y' : p.s === 'miya' && p.c[2] > .035 ? 'kz' + sd : p.s !== 'azo' ? 0 : m === 12 || m === 13 ? 'j' : m === 18 || (m === 19 && Math.abs(p.c[0]) > .016) ? 'p' + sd : /testis|epididymis|deferent|seminal|penis|prostate|urethra|bladder$/i.test(p.en) ? 'r' : m === 15 ? 'i' : m === 16 ? 'k' : 0; };
   const G = {}; for (const p of api.parts) { const k = grp(p); if (k) { const g = G[k] ??= [0, 0, 0, 0], w = p.r ** 3; g[3] += w; p.c.forEach((x, i) => g[i] += x * w); } } for (const p of api.parts) { const g = G[grp(p)]; p.e = g ? g.slice(0, 3).map((x) => x / g[3]) : p.c; }
   for (const p of api.parts) if (p.s === 'azo' && p.c[1] > 1.4 && !/bronch|lung/i.test(p.en)) p.e = [0, 1.418, -.006]; // böyin a'zolari traxeya bilan birga
   const hx = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -165,7 +177,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
       d.set([...E[i].e, 0], i * 4); d.set([...hx(m[0]).map((x) => x * j), m[2]], (w + i) * 4); d.set([...p[7], m[3]], (2 * w + i) * 4); d.set([...hx(m[1]), m[4]], (3 * w + i) * 4); d.set([m[5], m[6], m[7], m[8]], (4 * w + i) * 4); }); return d; };
   const up = (g) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, g.n, 5, 0, gl.RGBA, gl.FLOAT, g.d); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); };
   const load = async (s) => {
-    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=5' : '.bin?v=4')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
+    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=6' : '.bin?v=5')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
     for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
     const b = new Uint8Array(await new Blob(ch).arrayBuffer()); let o = 0;
     const v = new Uint8Array(m.v * 8), n = new Uint8Array(m.v * 8), x = new Uint8Array(m.i * 4);

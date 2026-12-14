@@ -22,6 +22,7 @@ Keyin `http://127.0.0.1:4178/` manzilini oching. `index.html` faylini to‘g‘r
 ## Manbalar
 
 - 3D model: [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html), © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Model soddalashtirilgan, qayta ranglangan va bir qismi olib tashlangan; muskul tolalari hisoblab chizilgan, o‘pka qayta tiklangan, yuz muskullarini iMedu chizgan. Bu ma’lumot `litsenziya.html` sahifasida ham turadi, uning havolasini olib tashlamang.
+- Miya modeli: [studyforrest](https://www.studyforrest.org) MRT maʼlumotidan (sub-16), [PDDL](https://opendatacommons.org/licenses/pddl/).
 - Modelning dastlabki konvertatsiyasi: [ashemag/human-atlas](https://github.com/ashemag/human-atlas) (kod — MIT).
 - `meshopt_decoder.module.js`: [meshoptimizer](https://github.com/zeux/meshoptimizer), MIT.
 
