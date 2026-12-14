@@ -29,7 +29,11 @@ const FD = COMMON + CLIP + `void main(){if(gone())discard;}`;
 const FP = COMMON + CLIP + `uniform int uPick;out vec4 o;void main(){if(gone())discard;o=vec4(float(uPick)/255.,float(vId&255)/255.,float(vId>>8)/255.,1.);}`;
 const FS = COMMON + CLIP + `
 uniform sampler2DShadow uS;uniform sampler3D uG;uniform mat4 uSM;uniform mat3 uR;uniform vec3 uEye,uKey;uniform float uShell,uShOn,uTime,uFlow;uniform int uOnly;out vec4 o;
-vec3 G3(vec3 p,float f){return (texture(uG,p*f).xyz-.5)*80.*f;}
+vec3 G3(vec3 p,float f){
+#ifdef TEZ
+ return vec3(0.);
+#endif
+ return (texture(uG,p*f).xyz-.5)*80.*f;}
 float N3(vec3 p){return texture(uN,p).r;}
 // tolalar tutami: x — balandlik, y — tutamlar orasidagi parda
 vec2 fas(vec3 q){float a=texture(uN,q*27.).b,b=texture(uN,q*62.+.37).b,c=texture(uN,q*34.).g;return vec2(smoothstep(0.,.5,a)*.62+smoothstep(0.,.45,b)*.26+c*.12,(1.-smoothstep(.02,.13,a))*.75+(1.-smoothstep(.02,.12,b))*.3);}
@@ -62,7 +66,11 @@ void main(){
  if(fib>0.){vec3 d=a2.xyz,q=p-ce;q-=d*dot(q,d)*.955;q+=(N3(p*9.)-.5)*.0016;float f1=texture(uN,q*13.+ce*7.).g,f2=texture(uN,q*105.+ce*3.).g,f3=texture(uN,q*250.).g;
   if(cap){vec4 w=texture(uN,p*46.);float fa=smoothstep(.02,.2,w.b);c=c1*(.62+.5*mid)*mix(.6,1.,fa)+vec3(.24,.16,.11)*(1.-fa)*.55;H=w.b*.0005;}
   else if(uSys==7){ // haqiqiy tola yöli
-   vec3 qx=dFdx(vQ),qy=dFdy(vQ);vec2 f=fas(vQ);float lon=texture(uN,p*31.).g;bx=(fas(vQ+qx).x-f.x)*.0015;by=(fas(vQ+qy).x-f.x)*.0015;float sr=max(length(qx)/(length(dFdx(vW))+1e-7),length(qy)/(length(dFdy(vW))+1e-7));sr=smoothstep(2.6,1.5,sr);bx*=sr;by*=sr;f=mix(vec2(.62,.12),f,.35+.65*sr);
+   vec3 qx=dFdx(vQ),qy=dFdy(vQ);vec2 f=fas(vQ);float lon=texture(uN,p*31.).g;
+#ifndef TEZ
+ bx=(fas(vQ+qx).x-f.x)*.0015;by=(fas(vQ+qy).x-f.x)*.0015;
+#endif
+ float sr=max(length(qx)/(length(dFdx(vW))+1e-7),length(qy)/(length(dFdy(vW))+1e-7));sr=smoothstep(2.6,1.5,sr);bx*=sr;by*=sr;f=mix(vec2(.62,.12),f,.35+.65*sr);
    c=c1*(.50+.72*f.x)*(.9+.2*lon)*(.93+.14*big);c=mix(c,lin(vec3(.80,.50,.45)),clamp(f.y,0.,1.)*.3*smoothstep(.05,.5,lon));c*=1.-.25*(1.-f.x)*(1.-f.y);
    float tt=smoothstep(.1,.8,ten+(f.x-.55)*.7*step(.02,ten));vec3 tc=lin(vec3(.90,.84,.74))*(.70+.42*f.x);c=mix(c,tc,tt);ro=mix(ro,.3,tt);ten=tt;bx*=1.-tt*.6;by*=1.-tt*.6;}
   else{float st=smoothstep(.25,.78,f1)*.6+f2*.4;c*=mix(1.,.42+1.12*st,fib);c=mix(c,c*vec3(1.2,1.5,1.5)+.015,smoothstep(.6,.9,f3)*.3*fib);vec3 gg=G3(q+ce*7./13.,13.)*.0011+G3(q+ce*3./105.,105.)*.00017+G3(q,250.)*.00004;G+=(gg-d*dot(gg,d)*.955)*fib;
@@ -71,8 +79,10 @@ void main(){
  else if(cap&&kind==2.){vec4 w=texture(uN,p*70.);float tr=smoothstep(.05,.3,w.b);c=mix(lin(vec3(.80,.66,.50)),lin(vec3(.42,.17,.12)),tr*.85);H=-tr*.0012;ro=.5;}
  else if(cap){c*=.8+.3*mid;vec4 w=texture(uN,p*30.);c=mix(c,c2,.35*smoothstep(.5,.8,w.r));}
  if(kind==2.&&!cap){float po=smoothstep(.6,.86,texture(uN,p*135.).g);c*=1.-po*.16;G+=G3(p,24.)*.0002;c=mix(c,lin(vec3(.50,.31,.19)),smoothstep(.05,.55,cav)*.6+smoothstep(.45,.1,ao)*.3);c=mix(c,lin(vec3(.93,.87,.74)),smoothstep(.12,.5,-cav)*.5);}
+ #ifndef TEZ
  if(ves>0.&&!cap){float w=N3(p*3.)*.35;float r1=1.-abs(2.*texture(uN,p*7.5+w).r-1.),r2=1.-abs(2.*texture(uN,p*19.+w*2.+.3).r-1.);
   float k1=smoothstep(.93,.985,r1),k2=smoothstep(.9,.985,r2)*.6;vec3 vc=mix(lin(vec3(.50,.07,.07)),lin(vec3(.24,.15,.27)),step(.5,N3(p*2.1+.7)));c=mix(c,vc,clamp(k1+k2,0.,1.)*ves*.72);H+=(k1*.0007+k2*.0002)*ves;}
+ #endif
  if(eye){float s=p.x>0.?1.:-1.;float d=length(vec2(p.x-s*.0303,p.y-1.5962));G*=0.;H=0.;c=mix(lin(vec3(.86,.83,.79)),lin(vec3(.72,.45,.40)),smoothstep(.35,.8,mid)*.35);if(p.z>.058){float a=atan(p.y-1.5962,p.x-s*.0303);float st=texture(uN,vec3(a*1.6,d*40.,.3)).g;vec3 ir=mix(lin(vec3(.36,.20,.09)),lin(vec3(.17,.08,.04)),st);ir*=1.-smoothstep(.0044,.0059,d)*.8;c=mix(ir,c,smoothstep(.0056,.0063,d));c=mix(vec3(.004),c,smoothstep(.0021,.0026,d));}}
  if(skin&&!cap){ // teri: ğovakçalar, qizarişlar, lab, qoş, kalta soç
   float f=smoothstep(.02,.06,p.z);G+=G3(p,120.)*.00007;c*=mix(vec3(1.),vec3(1.1,.88,.84),smoothstep(.45,.75,mid)*.3);
@@ -101,8 +111,10 @@ void main(){
  vec3 hv=normalize(L+V);float nh=max(dot(n,hv),0.),vh=max(dot(V,hv),0.);float rr=clamp(ro+(mid-.5)*.22,.12,.9),al=rr*rr;float fr=.04+.96*pow(1.-vh,5.);float so=clamp(ao*1.3-.12,0.,1.);
  float sp=ggx(nh,al)*fr/(4.*max(nv*.6+.4*max(nl,0.),.12))*max(nl,0.)*sh;r+=vec3(sp)*2.1*(.3+.7*wet);
  vec3 rv=uR*reflect(-V,n);float fe=.035+(1.-rr)*.5*pow(1.-nv,5.);r+=env(rv,rr)*fe*so*(.35+.65*wet);
+ #ifndef TEZ
  vec3 n2=normalize(mix(n,N,.55));vec3 rc=uR*reflect(-V,n2);float cg=.1+fin*.14,fc=(.04+.7*pow(1.-max(dot(n2,V),.0),5.))*wet;float pat=smoothstep(.3,.62,mid*.6+big*.4);r=mix(r,r*.94,fc)+env(rc,cg)*fc*so*mix(.3,1.,pat)*(cap?.45:1.)*.95;
  float fn=max(dot(n2,hv),0.);r+=ggx(fn,.035+fin*.03)*.04*max(nl,0.)*sh*wet*pat*.45;
+ #endif
  if(vSt>.5&&vSt<1.5)r=mix(r,r*vec3(1.75,1.42,.8)+vec3(.10,.06,.01),.85)+vec3(1.,.72,.25)*pow(1.-nv,3.)*.5;
  if(vSt>2.5)r*=.32;
  r=aces(r*.80);float lu=dot(r,vec3(.3,.59,.11));r=mix(vec3(lu),r,.82);o=vec4(pow(r,vec3(1./2.2)),1.);}`;
@@ -134,15 +146,15 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
   const px = gl.getExtension('KHR_parallel_shader_compile'), mk = (vs, fs) => { const pr = gl.createProgram(); pr.sh = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s.replace('precision highp float;', `precision highp float;\n#define TAP ${lite ? 6 : 10}\n`)); gl.compileShader(h); gl.attachShader(pr, h); return h; }); gl.linkProgram(pr); return pr; };
   const prog = async (pr) => { while (px && !gl.isContextLost() && !gl.getProgramParameter(pr, px.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) + pr.sh.map((h) => gl.getShaderInfoLog(h)).join()); const u = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const q = gl.getActiveUniform(pr, i).name; u[q] = gl.getUniformLocation(pr, q); } return { pr, u }; };
-  const [PM, PD, PK] = await Promise.all([mk(VS, FS), mk(VS, FD), mk(VS, FP)].map(prog));
-  const meta = await (await fetch(base + 'tana.json?v=3')).json();
+  const [PM, PD, PK, PF] = await Promise.all([mk(VS, FS), mk(VS, FD), mk(VS, FP), ...(lite ? [mk(VS, FS.replace('precision highp float;', 'precision highp float;\n#define TEZ 1\n'))] : [])].map(prog));
+  const meta = await (await fetch(base + 'tana.json?v=4')).json();
   if (lite) for (const s in meta.sys) Object.assign(meta.sys[s], meta.sys[s].l);
   const [tn, tg] = (await bgNoise(64)).map((d) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 64, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_3D); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t; });
   const SZ = lite ? 1024 : 2048, ts = gl.createTexture(), fs = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, ts); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SZ, SZ, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
   for (const [a, b] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
   gl.bindFramebuffer(gl.FRAMEBUFFER, fs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, ts, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
   const S = {}, order = ['teri', 'suyak', 'yurak', 'azo', 'arteriya', 'vena', 'miya', 'muskul'];
-  const total = order.reduce((a, s) => a + meta.sys[s].b.reduce((x, y) => x + y), 0); let got = 0;
+  const total = order.reduce((a, s) => a + meta.sys[s].b.reduce((x, y) => x + y) + (lite ? meta.sys[s].b2 : 0), 0); let got = 0;
   const api = { meta, S, order, parts: order.flatMap((s) => meta.sys[s].parts.map((p, i) => ({ s, i, en: p[0], c: p.slice(1, 4), r: p[4], l: p[5] }))) };
   const grp = (p) => { const m = meta.sys[p.s].parts[p.i][6], sd = p.c[0] < 0 ? 'o' : 'ç'; return p.s === 'yurak' ? 'y' : p.s === 'miya' && p.c[2] > .035 ? 'kz' + sd : p.s !== 'azo' ? 0 : m === 12 || m === 13 ? 'j' : m === 18 || (m === 19 && Math.abs(p.c[0]) > .016) ? 'p' + sd : /testis|epididymis|deferent|seminal|penis|prostate|urethra|bladder$/i.test(p.en) ? 'r' : m === 15 ? 'i' : m === 16 ? 'k' : 0; };
   const G = {}; for (const p of api.parts) { const k = grp(p); if (k) { const g = G[k] ??= [0, 0, 0, 0], w = p.r ** 3; g[3] += w; p.c.forEach((x, i) => g[i] += x * w); } } for (const p of api.parts) { const g = G[grp(p)]; p.e = g ? g.slice(0, 3).map((x) => x / g[3]) : p.c; }
@@ -153,7 +165,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
       d.set([...E[i].e, 0], i * 4); d.set([...hx(m[0]).map((x) => x * j), m[2]], (w + i) * 4); d.set([...p[7], m[3]], (2 * w + i) * 4); d.set([...hx(m[1]), m[4]], (3 * w + i) * 4); d.set([m[5], m[6], m[7], m[8]], (4 * w + i) * 4); }); return d; };
   const up = (g) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, g.n, 5, 0, gl.RGBA, gl.FLOAT, g.d); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); };
   const load = async (s) => {
-    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=3' : '.bin?v=3')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
+    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=4' : '.bin?v=3')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
     for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
     const b = new Uint8Array(await new Blob(ch).arrayBuffer()); let o = 0;
     const v = new Uint8Array(m.v * 8), n = new Uint8Array(m.v * 8), x = new Uint8Array(m.i * 4);
@@ -163,8 +175,8 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
     B(gl.ARRAY_BUFFER, v); gl.enableVertexAttribArray(0); gl.vertexAttribIPointer(0, 4, gl.UNSIGNED_SHORT, 8, 0);
     B(gl.ARRAY_BUFFER, n); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.SHORT, true, 8, 0); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 8, 4);
     if (m.b[3]) { const q = new Uint8Array(m.v * 8); Dec.decodeVertexBuffer(q, m.v, 8, b.subarray(o, o += m.b[3])); B(gl.ARRAY_BUFFER, q); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.UNSIGNED_SHORT, true, 8, 0); }
-    B(gl.ELEMENT_ARRAY_BUFFER, x); gl.bindVertexArray(null);
-    const g = { a, i: m.i, n: m.parts.length, d: tex(s), t: gl.createTexture() }; up(g); S[s] = g;
+    if (lite) { const y = new Uint8Array(m.i2 * 4), z = new Uint8Array(x.length + y.length); Dec.decodeIndexBuffer(y, m.i2, 4, b.subarray(o, o += m.b2)); z.set(x); z.set(y, x.length); B(gl.ELEMENT_ARRAY_BUFFER, z); } else B(gl.ELEMENT_ARRAY_BUFFER, x); gl.bindVertexArray(null);
+    const g = { a, i: m.i, i2: m.i2, n: m.parts.length, d: tex(s), t: gl.createTexture() }; up(g); S[s] = g;
   };
   api.flag = (fn) => { for (const s of order) { const g = S[s]; if (!g) continue; for (let i = 0; i < g.n; i++) g.d[i * 4 + 3] = fn(s, i); up(g); } };
   const F = 22 * Math.PI / 180;
@@ -181,26 +193,26 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
     const b = api.still ? 0 : .5 - .5 * Math.cos(t * 2 * Math.PI / 4.6), ph = api.still ? 0 : (t * 72 / 60) % 1, g = (x, c, w) => Math.exp(-(((x - c) / w) ** 2)); gl.uniform1f(u.uBreath, b); gl.uniform2f(u.uBeat, g(ph, .12, .07), g(ph, .34, .12)); };
   const set = (P, s, k, st) => { const g = S[s], v = st.vis[s] ?? 0, u = P.u, skin = s === 'teri'; 
     gl.uniform1f(u.uHi, (skin ? st.xs : s === 'muskul' ? st.xm : 9) ?? 9); gl.uniform1f(u.uLo, (s === 'miya' && (st.vis.muskul ?? 0) < .5) || (s === 'azo' && (st.vis.muskul ?? 0) < .5 && (st.vis.suyak ?? 0) < .5) ? -8 : -9); gl.uniform1f(u.uVis, skin ? 1 : v); gl.uniform1f(u.uCut, st.cut); gl.uniform1i(u.uSys, k); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.bindVertexArray(g.a); };
-  const solid = (st, s) => S[s] && (st.vis[s] ?? 0) > (s === 'teri' ? .95 : .01), go = (s) => gl.drawElements(gl.TRIANGLES, S[s].i, gl.UNSIGNED_INT, 0);
-  let fr = 0;
+  const solid = (st, s) => S[s] && (st.vis[s] ?? 0) > (s === 'teri' ? .95 : .01), go = (s) => fast ? gl.drawElements(gl.TRIANGLES, S[s].i2, gl.UNSIGNED_INT, S[s].i * 4) : gl.drawElements(gl.TRIANGLES, S[s].i, gl.UNSIGNED_INT, 0);
+  let fr = 0, fast = false;
   // tez: harakat paytida soya har uçinçi kadrda yangilanadi
-  api.draw = (st, t, tez) => { const w = cv.width, h = cv.height, c = cam(st, w, h); api.VP = c.VP; gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+  api.draw = (st, t, tez) => { fast = !!(tez && lite); const PM_ = fast ? PF : PM; const w = cv.width, h = cv.height, c = cam(st, w, h); api.VP = c.VP; gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
     if (!tez || !api.SM || fr++ % 3 === 0) { api.SM = c.SM; gl.bindFramebuffer(gl.FRAMEBUFFER, fs); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); common(PD, st, c.SM, t); order.forEach((s, k) => { if (solid(st, s)) { set(PD, s, k, st); go(s); } }); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     // avval faqat çuqurlik: keyin har nuqta bir martagina böyaladi
     gl.colorMask(false, false, false, false); common(PD, st, c.VP, t); order.forEach((s, k) => { if (solid(st, s)) { set(PD, s, k, st); go(s); } }); gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
-    common(PM, st, c.VP, t); const u = PM.u;
+    common(PM_, st, c.VP, t); const u = PM_.u;
     gl.uniformMatrix3fv(u.uR, false, c.R); gl.uniform3fv(u.uEye, c.e); gl.uniform3fv(u.uKey, c.key); gl.uniformMatrix4fv(u.uSM, false, api.SM); gl.uniform1i(u.uS, 2); gl.uniform1i(u.uG, 3); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_3D, tg); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ts); gl.uniform1f(u.uShOn, 1); gl.uniform1f(u.uTime, t); gl.uniform1i(u.uOnly, 0); gl.uniform1f(u.uShell, 0);
-    for (const s of ['muskul', 'teri', 'suyak', 'azo', 'yurak', 'arteriya', 'vena', 'miya']) if (solid(st, s)) { set(PM, s, order.indexOf(s), st); gl.uniform1f(u.uFlow, s === 'arteriya' || s === 'vena' ? st.pulse : 0); go(s); }
+    for (const s of ['muskul', 'teri', 'suyak', 'azo', 'yurak', 'arteriya', 'vena', 'miya']) if (solid(st, s)) { set(PM_, s, order.indexOf(s), st); gl.uniform1f(u.uFlow, s === 'arteriya' || s === 'vena' ? st.pulse : 0); go(s); }
     gl.depthFunc(gl.LESS); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    const v = st.vis.teri ?? 0; if (S.teri && v > .01 && v <= .95) { gl.enable(gl.CULL_FACE); set(PM, 'teri', 0, { ...st, cut: 9, xs: 9 }); gl.uniform1f(u.uShell, Math.min(v, .45)); go('teri'); gl.uniform1f(u.uShell, 0); gl.disable(gl.CULL_FACE); }
-    if (api.sel && solid(st, api.sel)) { gl.uniform1i(u.uOnly, 1); gl.depthFunc(gl.GREATER); set(PM, api.sel, order.indexOf(api.sel), st); go(api.sel); gl.depthFunc(gl.LESS); }
+    const v = st.vis.teri ?? 0; if (S.teri && v > .01 && v <= .95) { gl.enable(gl.CULL_FACE); set(PM_, 'teri', 0, { ...st, cut: 9, xs: 9 }); gl.uniform1f(u.uShell, Math.min(v, .45)); go('teri'); gl.uniform1f(u.uShell, 0); gl.disable(gl.CULL_FACE); }
+    if (api.sel && solid(st, api.sel)) { gl.uniform1i(u.uOnly, 1); gl.depthFunc(gl.GREATER); set(PM_, api.sel, order.indexOf(api.sel), st); go(api.sel); gl.depthFunc(gl.LESS); }
     gl.depthMask(true); };
   const fb = gl.createFramebuffer(), ct = gl.createTexture(), dp = gl.createRenderbuffer();
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ct); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 5, 5, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindRenderbuffer(gl.RENDERBUFFER, dp); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, 5, 5);
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ct, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, dp);
   // x,y: 0..1 ekran ulişida
-  api.pick = (st, x, y, t = 0) => { const w = cv.width, h = cv.height, c = cam(st, w, h), sx = w / 5, sy = h / 5, M = new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, -(x * 2 - 1) * sx, -(1 - y * 2) * sy, 0, 1]);
+  api.pick = (st, x, y, t = 0) => { fast = false; const w = cv.width, h = cv.height, c = cam(st, w, h), sx = w / 5, sy = h / 5, M = new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, -(x * 2 - 1) * sx, -(1 - y * 2) * sy, 0, 1]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 5, 5); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); common(PK, st, mul(M, c.VP), t); order.forEach((s, k) => { if (solid(st, s)) { set(PK, s, k, st); gl.uniform1i(PK.u.uPick, k + 1); go(s); } });
     const b = new Uint8Array(100); gl.readPixels(0, 0, 5, 5, gl.RGBA, gl.UNSIGNED_BYTE, b);
     for (const k of [12, 7, 11, 13, 17, 6, 8, 16, 18]) if (b[k * 4]) { const s = order[b[k * 4] - 1], i = b[k * 4 + 1] + b[k * 4 + 2] * 256; return api.parts.find((p) => p.s === s && p.i === i); } return null; };
