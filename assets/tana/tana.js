@@ -147,7 +147,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
   const prog = async (pr) => { while (px && !gl.isContextLost() && !gl.getProgramParameter(pr, px.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) + pr.sh.map((h) => gl.getShaderInfoLog(h)).join()); const u = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const q = gl.getActiveUniform(pr, i).name; u[q] = gl.getUniformLocation(pr, q); } return { pr, u }; };
   const [PM, PD, PK, PF] = await Promise.all([mk(VS, FS), mk(VS, FD), mk(VS, FP), ...(lite ? [mk(VS, FS.replace('precision highp float;', 'precision highp float;\n#define TEZ 1\n'))] : [])].map(prog));
-  const meta = await (await fetch(base + 'tana.json?v=4')).json();
+  const meta = await (await fetch(base + 'tana.json?v=5')).json();
   if (lite) for (const s in meta.sys) Object.assign(meta.sys[s], meta.sys[s].l);
   const [tn, tg] = (await bgNoise(64)).map((d) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 64, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_3D); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t; });
   const SZ = lite ? 1024 : 2048, ts = gl.createTexture(), fs = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, ts); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SZ, SZ, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
@@ -165,7 +165,7 @@ export async function tana(cv, { base, lite = false, onProgress = () => {} }) {
       d.set([...E[i].e, 0], i * 4); d.set([...hx(m[0]).map((x) => x * j), m[2]], (w + i) * 4); d.set([...p[7], m[3]], (2 * w + i) * 4); d.set([...hx(m[1]), m[4]], (3 * w + i) * 4); d.set([m[5], m[6], m[7], m[8]], (4 * w + i) * 4); }); return d; };
   const up = (g) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, g.n, 5, 0, gl.RGBA, gl.FLOAT, g.d); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); };
   const load = async (s) => {
-    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=4' : '.bin?v=3')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
+    const m = meta.sys[s], rs = await fetch(base + s + (lite ? '.l.bin?v=5' : '.bin?v=4')); if (!rs.ok) throw new Error(s); const rd = rs.body.getReader(), ch = [];
     for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
     const b = new Uint8Array(await new Blob(ch).arrayBuffer()); let o = 0;
     const v = new Uint8Array(m.v * 8), n = new Uint8Array(m.v * 8), x = new Uint8Array(m.i * 4);
