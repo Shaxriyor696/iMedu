@@ -13,8 +13,8 @@ await c('Page.navigate',{url});await sl(+(process.env.W||6000));
 
 
 const ev=async e=>{const r=await c('Runtime.evaluate',{expression:`(async()=>{while(!window.ok)await new Promise(r=>setTimeout(r,200));return ${e}})()`,awaitPromise:true,returnByValue:true});if(r.result.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0,600));return r.result.result.value};
-const N=+(process.env.N||300);
-for(const n of (mode==='0'?'12345':mode)){console.log(n,await ev(`sur(${n})`));const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',String(N/10),'-i','-','-vf','scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','slow','-crf',process.env.CRF||'24','-profile:v','high','-g','60','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-an',`${out}/sahna-${n}.mp4`],{stdio:['pipe','inherit','inherit']});
+const N=+(process.env.N||240);
+for(const n of (mode==='0'?'12345':mode)){console.log(n,await ev(`sur(${n})`));const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','slow','-crf',process.env.CRF||'24','-profile:v','high','-g','60','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-an',`${out}/sahna-${n}.mp4`],{stdio:['pipe','inherit','inherit']});
  for(let i=0;i<N;i++){const b=Buffer.from(await ev(`vid(${n},${i},${N})`),'base64');if(!i)fs.writeFileSync(`${out}/v${n}-0.jpg`,b);if(i===N/2)fs.writeFileSync(`${out}/v${n}-1.jpg`,b);if(!f.stdin.write(b))await new Promise(r=>f.stdin.once('drain',r))}
  f.stdin.end();await new Promise(r=>f.on('close',r));console.log(n,fs.statSync(`${out}/sahna-${n}.mp4`).size>>10,'KB')}
 ws.close();p.kill();await sl(400);fs.rmSync(dir,{recursive:true,force:true,maxRetries:5});process.exit()

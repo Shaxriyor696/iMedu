@@ -15,13 +15,15 @@ const LB={3:[['yurak',/^wall of .*ventricle/i,'Yurak'],['yurak',/^arch of aorta/
  5:[['miya',/cerebellum/i,'Miyaça'],['miya',/left occipital lobe/i,'Ensa bölagi'],['miya',/left middle frontal gyrus/i,'Peşona bölagi'],['miya',/left middle temporal gyrus/i,'Çakka bölagi']]};
 
 
-// Telefon videolari: har sahna 10 s; tana boşlanğiç holatdan (rasm bilan bir xil) burilib qaytadi. Fon rangiga bölib çiziladi, saytda multiply bilan qöyiladi
-const c=document.getElementById('c');c.width=2250;c.height=3000;const T=await tana(c,{base:'assets/tana/'});await T.ready;const nt=82/740,BUR={1:.45,2:-.45,3:.45,4:-.42,5:.4},SEK=10;
+// Telefon videolari: har sahna 8 s; tana boşlanğiç holatdan (rasm bilan bir xil) burilib qaytadi. Fon rangiga bölib çiziladi, saytda multiply bilan qöyiladi
+const c=document.getElementById('c');c.width=2250;c.height=3000;const T=await tana(c,{base:'assets/tana/'});await T.ready;const nt=82/740,BUR={1:.45,2:-.45,3:.45,4:-.42,5:.4},SEK=8;
+// tez boşlanib, tekis aylanadi: tezlik 0,5 s da töliq kuçga çiqadi
+const yol=t=>{t%=8;if(t>4)t=8-t;const r=.5,v=1/3.5;return t<r?v*t*t/2/r:t>4-r?1-v*(4-t)**2/2/r:v*(t-r/2)};
 const W=1280,H=2000,d=document.createElement('canvas');d.width=W;d.height=H;const x=d.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
 const s=H/740,fon=()=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#f4f8f8';x.fillRect(0,0,W,H);x.setTransform(242*s,0,0,651*s,W/2+(265-195)*s,340*s);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#d3e3e6');g.addColorStop(.42,'#dde9eb');g.addColorStop(.96,'#f4f8f8');x.fillStyle=g;x.fillRect(-9,-9,18,18);x.setTransform(1,0,0,1,0,0)};
 fon();const bg=x.getImageData(0,0,W,H).data;
 const st=(n,q)=>{const k={sy:0,pulse:0,...K[n],sx:0,...K[n].m};k.y=Math.max(k.y,BOSH-k.h*(.5-k.sy-nt));return{...k,vis:{...k.vis},yaw:k.yaw+BUR[n]*q,pitch:0,xs:9,xm:9,cut:9}};
-window.vid=async(n,f,N)=>{T.still=false;const t=f/N*SEK;T.draw(st(n,(1-Math.cos(2*Math.PI*f/N))/2),t);fon();x.drawImage(c,-110,0,1500,2000);const I=x.getImageData(0,0,W,H),a=I.data;for(let i=0;i<a.length;i+=4)for(let j=i;j<i+3;j++)a[j]=Math.min(255,a[j]*255/bg[j]+.5);x.putImageData(I,0,0);
+window.vid=async(n,f,N)=>{T.still=false;const t=f/N*SEK;T.draw(st(n,yol(t)),t);fon();x.drawImage(c,-110,0,1500,2000);const I=x.getImageData(0,0,W,H),a=I.data;for(let i=0;i<a.length;i+=4)for(let j=i;j<i+3;j++)a[j]=Math.min(255,a[j]*255/bg[j]+.5);x.putImageData(I,0,0);
  const b=new Uint8Array(await(await new Promise(r=>d.toBlob(r,'image/jpeg',.96))).arrayBuffer());let o='';for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(o)};
 window.sur=n=>{const P=q=>{const k=st(n,q);T.draw(k,0);return(LB[n]||[]).map(([s,r,t,dx=0,dy=0])=>{let p=T.parts.find(p=>p.s===s&&r.test(p.en));p={...p,c:[p.c[0]+dx,p.c[1]+dy,p.c[2]]};return[t,(T.project(p,k.ex)[0]-.5)*.75]})},a=P(0),b=P(1);return JSON.stringify(a.map(([t,x],i)=>[t,+(b[i][1]-x).toFixed(4)]))};window.ok=1
 </script>
