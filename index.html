@@ -120,10 +120,9 @@ details p{padding:0 60px 24px 26px;color:var(--soft);letter-spacing:-.01em}
 .end{background:var(--group);padding-top:0;padding-bottom:clamp(20px,2.6vw,36px)}.faq{padding-bottom:clamp(44px,5vw,72px)}.end .in{display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:clamp(28px,4.4vw,64px);border-radius:clamp(28px,3vw,40px);color:#fff;background:radial-gradient(120% 140% at 0% 0%,#2b84e6 0,#0b66d0 45%,#0a4fa8 100%);box-shadow:0 24px 60px -24px #0b66d080}
 .end img{flex:none;width:clamp(64px,7vw,104px);height:auto;border-radius:24%;box-shadow:0 0 0 2px #ffffff59,0 12px 28px #0a3f8659}.end .in>div{flex:1}.end h2{font-size:clamp(30px,3.6vw,52px)}.end .lead{margin-top:10px;color:#ffffffd9}.end .btn{min-height:58px;padding:0 34px;background:#fff;color:#0b66d0}.end .btn:hover{background:#eaf2fb}
 footer{background:var(--group);padding:clamp(52px,6vw,88px) var(--g) 30px}
-footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1.5fr);gap:48px 5vw}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 5vw}
 .fb p{font-size:21px;line-height:1.35;letter-spacing:-.015em;color:var(--soft);max-width:15em;margin-top:14px}.fb .logo{display:inline-flex}.fb .logo img:first-child{width:46px}.fb .logo img:last-child{height:28px}
 footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}footer nav a:hover,.fo a:hover{color:var(--teal)}
-#fmav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-content:start}#fmav h3{grid-column:1/-1}
 .fo{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--soft)}.fo a{display:flex;align-items:center;min-height:44px;text-decoration:none}
 
 @media(max-width:1100px){.lay{width:232px}.tools label{grid-template-columns:auto 100px}.card{width:min(290px,30vw);padding:20px}}
@@ -155,7 +154,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .phone{width:min(100%,340px);border-radius:58px}.phone div{border-radius:45px;padding-top:44px}.phone div::before{top:22px;height:27px}
  summary{font-size:17px;padding:16px 20px;min-height:60px}details p{padding:0 40px 20px 20px}details+details::before{left:20px}.list{border-radius:26px}
  .faq{padding-bottom:28px}.end{padding:0 var(--g) 8px}.end .in{flex-direction:column;align-items:flex-start;gap:18px;padding:26px 22px 22px}.end img{width:58px}.end h2{font-size:30px}.end .lead{margin-top:6px;font-size:17px}.end .btn{width:100%;min-height:54px}.end .in>div,.end .in>a{flex:none;width:100%}
- footer .in{grid-template-columns:minmax(0,1fr);gap:34px}footer nav:not(#fmav){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}footer nav h3{grid-column:1/-1}
+ footer .in{grid-template-columns:minmax(0,1fr);gap:34px}footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}footer nav h3{grid-column:1/-1}
  .lab{font-size:13px;padding:3px 9px}.lab::before{width:var(--w,24px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -228,7 +227,6 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 <footer><div class="in">
  <div class="fb"><a class="logo" href="#top" aria-label="iMedu"><img src="assets/imedu-mono-192.png?v=2" alt="" width="36" height="36"><img src="assets/imedu-wordmark.png?v=2" alt="iMedu" width="76" height="22"></a><p>Tibbiyotni özbek tilida, içidan körib örganing.</p></div>
  <nav aria-label="Sahifa"><h3>Sahifa</h3><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#savollar">Savollar</a></nav>
- <nav aria-label="Fiziologiya" id="fmav"><h3>Fiziologiya</h3></nav>
  <div class="fo"><p>© 2026 iMedu. Öquv materiali, tibbiy maslahat emas.</p><a href="litsenziya.html">Litsenziyalar</a></div>
 </div></footer>
 
@@ -237,9 +235,6 @@ import { tana } from './assets/tana/tana.js?v=7';
 const APP='https://shaxriyor696.github.io/DrBek/'; // ilova manzili
 const $=i=>document.getElementById(i), link=h=>APP+(h?'#'+h:'');
 document.querySelectorAll('[data-app]').forEach(a=>a.href=link(a.dataset.app));
-const MAV=['Hujayra','Membrana, nerv va muşak','Yurak','Qon aylaniş','Buyraklar','Qon va immunitet','Nafas oliş','Aviatsiya, kosmos va çuqur suv','Nerv tizimi va sezgilar','Maxsus sezgilar','Harakat va oliy nerv faoliyati','Oşqozon içak tizimi','Moddalar almaşinuvi','Endokrin tizim'];
-const nn=i=>String(i+1).padStart(2,'0');
-$('fmav').insertAdjacentHTML('beforeend',MAV.map((t,i)=>`<a href="${link('p--topics--'+nn(i))}">${t}</a>`).join(''));
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, cv=$('cv'), stage=$('stage'), chs=[...document.querySelectorAll('.chs>section')];
 const off={teri:0,muskul:0,suyak:0,arteriya:0,vena:0,azo:0,yurak:0,miya:0}, all={teri:0,muskul:1,suyak:1,arteriya:1,vena:1,azo:1,yurak:1,miya:1};
