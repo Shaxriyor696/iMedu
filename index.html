@@ -117,8 +117,8 @@ summary:focus-visible{outline-offset:-4px;border-radius:30px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px;border:solid #788595;border-width:0 2.5px 2.5px 0;border-radius:1px;transform:rotate(-45deg);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 60px 24px 26px;color:var(--soft);letter-spacing:-.01em}
-.end{background:#fff}.end .in{display:flex;align-items:center;gap:clamp(22px,3.4vw,52px)}
-.end img{flex:none;width:clamp(96px,13vw,188px);filter:drop-shadow(0 14px 20px #0b66d040)}.end .in>div{flex:1}.end h2{font-size:clamp(32px,4vw,58px)}.end .lead{margin-top:12px}.end .btn{min-height:58px;padding:0 34px}
+.end{background:var(--group);padding-top:0;padding-bottom:clamp(20px,2.6vw,36px)}.faq{padding-bottom:clamp(44px,5vw,72px)}.end .in{display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:clamp(28px,4.4vw,64px);border-radius:clamp(28px,3vw,40px);color:#fff;background:radial-gradient(120% 140% at 0% 0%,#2b84e6 0,#0b66d0 45%,#0a4fa8 100%);box-shadow:0 24px 60px -24px #0b66d080}
+.end img{flex:none;width:clamp(64px,7vw,104px);height:auto;border-radius:24%;box-shadow:0 0 0 2px #ffffff59,0 12px 28px #0a3f8659}.end .in>div{flex:1}.end h2{font-size:clamp(30px,3.6vw,52px)}.end .lead{margin-top:10px;color:#ffffffd9}.end .btn{min-height:58px;padding:0 34px;background:#fff;color:#0b66d0}.end .btn:hover{background:#eaf2fb}
 footer{background:var(--group);padding:clamp(52px,6vw,88px) var(--g) 30px}
 footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1.5fr);gap:48px 5vw}
 .fb p{font-size:21px;line-height:1.35;letter-spacing:-.015em;color:var(--soft);max-width:15em;margin-top:14px}.fb .logo{display:inline-flex}.fb .logo img:first-child{width:46px}.fb .logo img:last-child{height:28px}
@@ -136,7 +136,8 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .ch:not(.hero)>div{padding-bottom:96px;width:100%}
  .ch p{margin-top:10px;font-size:17px}.ch .acts{margin-top:20px;gap:10px}.ch .btn{flex:1 1 100%}
  .foto{width:100%;height:70%;background-position:50% 0;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
- .ch>div::before{content:"";position:absolute;z-index:-1;inset:auto calc(var(--g)*-1) 0;height:44%;background:linear-gradient(#ffffff00,#fffffff5 34%)}
+ .ch .t{position:relative}.ch .t::before{content:"";position:absolute;z-index:-1;left:calc(var(--g)*-1);right:calc(var(--g)*-1);top:-120px;bottom:-140px;background:linear-gradient(#ffffff00,#ffffffeb 90px,#fff 130px)}
+ .ch h1{font-size:clamp(34px,9.6vw,42px)}.ch h2{font-size:clamp(29px,8vw,36px)}.ch p{font-size:16.5px;line-height:1.45}
  .seg{top:calc(100svh - 72px);width:calc(100% - 2*var(--g));max-width:460px}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}
  #atlas::before{content:"";position:absolute;inset:auto 0 0;height:350px;background:linear-gradient(#ffffff00,#ffffff 26%)}
  .lay{left:0;right:0;top:auto;bottom:228px;transform:none;width:auto}
@@ -150,7 +151,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .lesson .in,.faq .in{grid-template-columns:minmax(0,1fr);gap:36px}
  .phone{width:min(100%,340px);border-radius:58px}.phone div{border-radius:45px;padding-top:44px}.phone div::before{top:22px;height:27px}
  summary{font-size:17px;padding:16px 20px;min-height:60px}details p{padding:0 40px 20px 20px}details+details::before{left:20px}.list{border-radius:26px}
- .end .in{flex-direction:column;align-items:flex-start}.end .btn{width:100%}.end .in>div,.end .in>a{flex:none;width:100%}
+ .faq{padding-bottom:28px}.end{padding:0 var(--g) 8px}.end .in{flex-direction:column;align-items:flex-start;gap:18px;padding:26px 22px 22px}.end img{width:58px}.end h2{font-size:30px}.end .lead{margin-top:6px;font-size:17px}.end .btn{width:100%;min-height:54px}.end .in>div,.end .in>a{flex:none;width:100%}
  footer .in{grid-template-columns:minmax(0,1fr);gap:34px}footer nav:not(#fmav){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}footer nav h3{grid-column:1/-1}
  .lab{font-size:13px;padding:3px 9px}.lab::before{width:var(--w,24px)}
 }
@@ -179,12 +180,12 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  </div>
  <div class="chs">
   <nav class="segw" aria-label="Tana tizimlari"><div class="seg gl" id="seg"><i></i></div></nav>
-  <section class="ch hero"><div><h1>Inson tanasi qanday tuzilgan?</h1><p>iMedu’da inson tanasini 3D modelda köring. A’zolar qanday işlaşini özbek tilidagi darslardan örganing va bilimingizni testlar bilan tekşiring.</p><div class="acts"><a class="btn" data-app="p--topics">Darslarni köriş</a><a class="btn line" href="#atlas">3D modelni oçiş</a></div></div></section>
-  <section class="ch"><div><h2>Muşaklar tanani qanday harakatga keltiradi?</h2><p>Qölingizni tirsakdan bukkaningizda yelkaning ikki boşli muşagi — biseps — qisqaradi. Modelda şu muşakni toping va uning pay orqali suyakka qanday birikişini köring.</p></div></section>
-  <section class="ch"><div><h2>Skelet tanaga qanday tayanç böladi?</h2><p>Voyaga yetgan odam skeletida odatda 206 ta suyak böladi. Umurtqa poğonasi tanaga tayanç beradi, kökrak qafasi esa yurak va öpkani himoya qiladi.</p></div></section>
-  <section class="ch"><div><h2>Qon tanada qanday aylanadi?</h2><p>Qon yurakdan arteriyalar orqali çiqadi va venalar orqali yurakka qaytadi. Eng mayda qon tomirlarida — kapillyarlarda — qon bilan töqimalar örtasida kislorod va boşqa moddalar almaşinadi.</p></div></section>
-  <section class="ch"><div><h2>Içki a’zolar qayerda joylaşgan?</h2><p>Yurak ikki öpka orasida joylaşgan. Jigar va oşqozon esa diafragmadan pastda. Modelda kökrak qafasi va qorin böşliğidagi a’zolar bir-biriga nisbatan qanday joylaşganini köring.</p></div></section>
-  <section class="ch"><div><h2>Boş miyaning qismlari qanday işlaydi?</h2><p>Ensa bölagi közdan kelgan köriş axborotini qayta işlaydi. Miyaça esa muvozanatni saqlaş va harakatlarni muvofiqlaştirişga yordam beradi. Modelda bu ikki qism qayerda joylaşganini köring.</p></div></section>
+  <section class="ch hero"><div><div class="t"><h1>Inson tanasi qanday tuzilgan?</h1><p>iMedu’da inson tanasini 3D modelda köring. A’zolar qanday işlaşini özbek tilidagi darslardan örganing va bilimingizni testlar bilan tekşiring.</p><div class="acts"><a class="btn" data-app="p--topics">Darslarni köriş</a><a class="btn line" href="#atlas">3D modelni oçiş</a></div></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Muşaklar tanani qanday harakatga keltiradi?</h2><p>Qölingizni tirsakdan bukkaningizda yelkaning ikki boşli muşagi — biseps — qisqaradi. Modelda şu muşakni toping va uning pay orqali suyakka qanday birikişini köring.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Skelet tanaga qanday tayanç böladi?</h2><p>Voyaga yetgan odam skeletida odatda 206 ta suyak böladi. Umurtqa poğonasi tanaga tayanç beradi, kökrak qafasi esa yurak va öpkani himoya qiladi.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Qon tanada qanday aylanadi?</h2><p>Qon yurakdan arteriyalar orqali çiqadi va venalar orqali yurakka qaytadi. Eng mayda qon tomirlarida — kapillyarlarda — qon bilan töqimalar örtasida kislorod va boşqa moddalar almaşinadi.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Içki a’zolar qayerda joylaşgan?</h2><p>Yurak ikki öpka orasida joylaşgan. Jigar va oşqozon esa diafragmadan pastda. Modelda kökrak qafasi va qorin böşliğidagi a’zolar bir-biriga nisbatan qanday joylaşganini köring.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Boş miyaning qismlari qanday işlaydi?</h2><p>Ensa bölagi közdan kelgan köriş axborotini qayta işlaydi. Miyaça esa muvozanatni saqlaş va harakatlarni muvofiqlaştirişga yordam beradi. Modelda bu ikki qism qayerda joylaşganini köring.</p></div></div></section>
   <section id="atlas" aria-label="3D tanani tekşiriş">
    <div class="lay"><h2>3D model qatlamlari</h2><div class="gl" id="lay" role="group" aria-label="Qatlamlar"></div></div>
    <div class="card gl" id="card" aria-live="polite"></div>
