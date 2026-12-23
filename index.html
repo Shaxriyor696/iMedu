@@ -64,7 +64,7 @@ div.kadr{aspect-ratio:1280/2000;mix-blend-mode:multiply;isolation:isolate}.kadr>
 .ch{height:170vh;padding:0 max(var(--g),calc((100vw - 1360px)/2))}
 .ch>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;width:min(100%,600px)}
 .ch p{font-size:clamp(18px,1.55vw,22px);line-height:1.45;letter-spacing:-.01em;color:var(--soft);margin-top:20px;max-width:27em}.ch:nth-of-type(2) p{max-width:20em}
-.ch .acts{margin-top:32px;pointer-events:auto}
+.ch .acts{margin-top:32px;pointer-events:auto}.ch p.qisqa{display:none}
 .ch.hero{height:150vh}
 
 #atlas{height:100vh;height:100svh;position:relative;padding:0}
@@ -136,7 +136,8 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .ch:not(.hero)>div{padding-bottom:96px;width:100%}
  .ch p{margin-top:10px;font-size:17px}.ch .acts{margin-top:20px;gap:10px}.ch .btn{flex:1 1 100%}
  .foto{width:100%;height:70%;background-position:50% 0;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
- .ch .t{position:relative}.ch .t::before{content:"";position:absolute;z-index:-1;left:calc(var(--g)*-1);right:calc(var(--g)*-1);top:-120px;bottom:-140px;background:linear-gradient(#ffffff00,#ffffffeb 90px,#fff 130px)}
+ .ch p:not(.qisqa){display:none}.ch p.qisqa{display:block}.ch .acts{flex-wrap:nowrap}.ch .acts .btn{flex:1 1 0;min-height:50px;padding:0 10px;font-size:16px}
+ .ch .t{position:relative}.ch .t::before{content:"";position:absolute;z-index:-1;left:calc(var(--g)*-1);right:calc(var(--g)*-1);top:-84px;bottom:-140px;background:linear-gradient(#ffffff00,#ffffffeb 64px,#fff 96px)}
  .ch h1{font-size:clamp(34px,9.6vw,42px)}.ch h2{font-size:clamp(29px,8vw,36px)}.ch p{font-size:16.5px;line-height:1.45}
  .seg{top:calc(100svh - 72px);width:calc(100% - 2*var(--g));max-width:460px}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}
  #atlas::before{content:"";position:absolute;inset:auto 0 0;height:350px;background:linear-gradient(#ffffff00,#ffffff 26%)}
@@ -180,12 +181,12 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  </div>
  <div class="chs">
   <nav class="segw" aria-label="Tana tizimlari"><div class="seg gl" id="seg"><i></i></div></nav>
-  <section class="ch hero"><div><div class="t"><h1>Inson tanasi qanday tuzilgan?</h1><p>iMedu’da inson tanasini 3D modelda köring. A’zolar qanday işlaşini özbek tilidagi darslardan örganing va bilimingizni testlar bilan tekşiring.</p><div class="acts"><a class="btn" data-app="p--topics">Darslarni köriş</a><a class="btn line" href="#atlas">3D modelni oçiş</a></div></div></div></section>
-  <section class="ch"><div><div class="t"><h2>Muşaklar tanani qanday harakatga keltiradi?</h2><p>Qölingizni tirsakdan bukkaningizda yelkaning ikki boşli muşagi — biseps — qisqaradi. Modelda şu muşakni toping va uning pay orqali suyakka qanday birikişini köring.</p></div></div></section>
-  <section class="ch"><div><div class="t"><h2>Skelet tanaga qanday tayanç böladi?</h2><p>Voyaga yetgan odam skeletida odatda 206 ta suyak böladi. Umurtqa poğonasi tanaga tayanç beradi, kökrak qafasi esa yurak va öpkani himoya qiladi.</p></div></div></section>
-  <section class="ch"><div><div class="t"><h2>Qon tanada qanday aylanadi?</h2><p>Qon yurakdan arteriyalar orqali çiqadi va venalar orqali yurakka qaytadi. Eng mayda qon tomirlarida — kapillyarlarda — qon bilan töqimalar örtasida kislorod va boşqa moddalar almaşinadi.</p></div></div></section>
-  <section class="ch"><div><div class="t"><h2>Içki a’zolar qayerda joylaşgan?</h2><p>Yurak ikki öpka orasida joylaşgan. Jigar va oşqozon esa diafragmadan pastda. Modelda kökrak qafasi va qorin böşliğidagi a’zolar bir-biriga nisbatan qanday joylaşganini köring.</p></div></div></section>
-  <section class="ch"><div><div class="t"><h2>Boş miyaning qismlari qanday işlaydi?</h2><p>Ensa bölagi közdan kelgan köriş axborotini qayta işlaydi. Miyaça esa muvozanatni saqlaş va harakatlarni muvofiqlaştirişga yordam beradi. Modelda bu ikki qism qayerda joylaşganini köring.</p></div></div></section>
+  <section class="ch hero"><div><div class="t"><h1>Inson tanasi qanday tuzilgan?</h1><p>iMedu’da inson tanasini 3D modelda köring. A’zolar qanday işlaşini özbek tilidagi darslardan örganing va bilimingizni testlar bilan tekşiring.</p><p class="qisqa">iMedu’da inson tanasini 3D modelda köring, darsini öqing va testini yeçing.</p><div class="acts"><a class="btn" data-app="p--topics">Darslarni köriş</a><a class="btn line" href="#atlas">3D modelni oçiş</a></div></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Muşaklar tanani qanday harakatga keltiradi?</h2><p>Qölingizni tirsakdan bukkaningizda yelkaning ikki boşli muşagi — biseps — qisqaradi. Modelda şu muşakni toping va uning pay orqali suyakka qanday birikişini köring.</p><p class="qisqa">Tirsakni bukkaningizda biseps qisqaradi.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Skelet tanaga qanday tayanç böladi?</h2><p>Voyaga yetgan odam skeletida odatda 206 ta suyak böladi. Umurtqa poğonasi tanaga tayanç beradi, kökrak qafasi esa yurak va öpkani himoya qiladi.</p><p class="qisqa">Voyaga yetgan odam skeletida odatda 206 ta suyak böladi.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Qon tanada qanday aylanadi?</h2><p>Qon yurakdan arteriyalar orqali çiqadi va venalar orqali yurakka qaytadi. Eng mayda qon tomirlarida — kapillyarlarda — qon bilan töqimalar örtasida kislorod va boşqa moddalar almaşinadi.</p><p class="qisqa">Qon yurakdan arteriyalar orqali çiqadi, venalar orqali qaytadi.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Içki a’zolar qayerda joylaşgan?</h2><p>Yurak ikki öpka orasida joylaşgan. Jigar va oşqozon esa diafragmadan pastda. Modelda kökrak qafasi va qorin böşliğidagi a’zolar bir-biriga nisbatan qanday joylaşganini köring.</p><p class="qisqa">Yurak ikki öpka orasida, jigar va oşqozon diafragmadan pastda.</p></div></div></section>
+  <section class="ch"><div><div class="t"><h2>Boş miyaning qismlari qanday işlaydi?</h2><p>Ensa bölagi közdan kelgan köriş axborotini qayta işlaydi. Miyaça esa muvozanatni saqlaş va harakatlarni muvofiqlaştirişga yordam beradi. Modelda bu ikki qism qayerda joylaşganini köring.</p><p class="qisqa">Ensa bölagi köriş axborotini qayta işlaydi, miyaça muvozanatni saqlaşga yordam beradi.</p></div></div></section>
   <section id="atlas" aria-label="3D tanani tekşiriş">
    <div class="lay"><h2>3D model qatlamlari</h2><div class="gl" id="lay" role="group" aria-label="Qatlamlar"></div></div>
    <div class="card gl" id="card" aria-live="polite"></div>
