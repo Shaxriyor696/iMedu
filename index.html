@@ -32,7 +32,7 @@ a{color:inherit}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #0b66d0;outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;border:0;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;background:var(--teal);color:#fff;transition:background .2s,transform .35s var(--spring)}
-.btn:hover{background:#0a57b2}.btn:active,.seg button:active,.rail a:active{transform:scale(.96)}
+.btn:hover{background:#0a57b2}.btn:active,.seg button:active{transform:scale(.96)}
 .btn.line{background:#eaf2fb;color:#0a3f86}.btn.line:hover{background:#cfe5fc}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:10px}
@@ -103,13 +103,12 @@ input[type=range]::-moz-range-thumb{width:36px;height:24px;border:0;border-radiu
 .phone div{border-radius:53px;overflow:hidden;background:#fff;padding-top:50px}
 .phone div::before{content:"";position:absolute;z-index:1;top:24px;left:50%;width:29%;height:31px;border-radius:99px;background:#000;transform:translateX(-50%)}
 .phone img{width:100%;aspect-ratio:39/78;object-fit:cover;object-position:top}
-.sub{background:var(--group);overflow:hidden}
-.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px calc(50% - 50vw) 0;padding:6px max(var(--g),calc((100vw - 1360px)/2)) 40px;scroll-padding-left:max(var(--g),calc((100vw - 1360px)/2));scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.rail a{flex:none;width:min(80vw,380px);scroll-snap-align:start;text-decoration:none;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -8px #0b1f3f33;transition:transform .4s var(--spring)}
-.rail img{width:100%;aspect-ratio:1;object-fit:cover}
-.rail div{display:flex;align-items:center;gap:14px;min-height:94px;padding:16px 18px 16px 22px}
-.rail h3{flex:1;font-size:21px;line-height:1.18;letter-spacing:-.02em;font-weight:600}
-.get{flex:none;display:grid;place-items:center;min-height:34px;padding:0 18px;border-radius:99px;background:var(--fill);color:#0a3f86;font-weight:600;font-size:16px}
+.ilova{background:var(--group);overflow:hidden}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(36px,4vw,56px)}
+.feats figure{margin:0}.feats .phone{width:100%;border-radius:clamp(34px,3.4vw,48px);padding:clamp(7px,.7vw,10px)}
+.feats .phone div{border-radius:clamp(27px,2.8vw,39px);padding-top:clamp(26px,2.6vw,36px)}.feats .phone div::before{top:clamp(13px,1.25vw,18px);height:clamp(16px,1.6vw,22px)}
+.feats img{display:block;width:100%;height:auto}
+.feats h3{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em;margin-top:22px}.feats p{color:var(--soft);font-size:16px;line-height:1.45;margin-top:6px}
 .faq{background:var(--group);padding-top:0;scroll-margin-top:118px}.faq .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:5vw;align-items:start}
 .list{background:#fff;border-radius:30px;overflow:hidden}
 details{position:relative}details+details::before{content:"";position:absolute;left:26px;right:0;top:0;height:1px;background:var(--line)}
@@ -150,7 +149,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .tools label{grid-template-columns:minmax(0,1fr);gap:0;flex:1;font-size:13px;line-height:1.2;padding-top:4px}.tools label input{height:32px}.tools button{width:44px}
  .lesson .in,.faq .in{grid-template-columns:minmax(0,1fr);gap:36px}
  .phone{width:min(100%,340px);border-radius:58px}.phone div{border-radius:45px;padding-top:44px}.phone div::before{top:22px;height:27px}
- .rail{gap:14px}summary{font-size:17px;padding:16px 20px;min-height:60px}details p{padding:0 40px 20px 20px}details+details::before{left:20px}.list{border-radius:26px}
+ summary{font-size:17px;padding:16px 20px;min-height:60px}details p{padding:0 40px 20px 20px}details+details::before{left:20px}.list{border-radius:26px}
  .end .in{flex-direction:column;align-items:flex-start}.end .btn{width:100%}.end .in>div,.end .in>a{flex:none;width:100%}
  footer .in{grid-template-columns:minmax(0,1fr);gap:34px}footer nav:not(#fmav){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}footer nav h3{grid-column:1/-1}
  .lab{font-size:13px;padding:3px 9px}.lab::before{width:var(--w,24px)}
@@ -158,6 +157,8 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 .eco .gl{background:#fffffff2;-webkit-backdrop-filter:none;backdrop-filter:none}.eco .foto{will-change:opacity}
 @media(max-width:760px){.eco .lay>.gl{background:none}}
+@media(max-width:1000px){.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);padding:0 var(--g) 8px;scroll-padding:0 var(--g);scrollbar-width:none}.feats::-webkit-scrollbar{display:none}.feats figure{flex:none;width:min(66vw,300px);scroll-snap-align:start}}
+@media(max-width:400px){.seg button{font-size:13px;padding:0 3px}}
 @media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
@@ -165,7 +166,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 <a class="skip" href="#dars">Asosiy mazmunga ötiş</a>
 <header class="gl">
  <a class="logo" href="#top" aria-label="iMedu"><img src="assets/imedu-mono-192.png?v=2" alt="" width="36" height="36"><img src="assets/imedu-wordmark.png?v=2" alt="iMedu" width="76" height="22"></a>
- <nav aria-label="Sahifa bölimlari"><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#fan">Fanlar</a><a href="#savollar">Savollar</a></nav>
+ <nav aria-label="Sahifa bölimlari"><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#savollar">Savollar</a></nav>
  <a class="btn" data-app="">Ilovani oçiş</a>
 </header>
 
@@ -173,19 +174,19 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 <section class="story" id="story" aria-label="Inson tanasi 3D">
  <div class="stage" id="stage">
     <canvas id="cv" tabindex="0" aria-label="3D inson tanasi. Çap va öng tugmalar bilan aylantiring."></canvas>
-  <div class="foto" id="foto" role="img" aria-label="Erkak portreti: bir yarmi tirik yuz va teri, ikkinçi yarmi boş suyagi va muskullar"></div>
+  <div class="foto" id="foto" role="img" aria-label="Erkak portreti: bir yarmi tirik yuz va teri, ikkinçi yarmi boş suyagi va muşaklar"></div>
   <div id="labs" aria-hidden="true"></div><div class="bar" id="bar"></div>
  </div>
  <div class="chs">
   <nav class="segw" aria-label="Tana tizimlari"><div class="seg gl" id="seg"><i></i></div></nav>
-  <section class="ch hero"><div><h1>Tibbiyotni içidan körib örganing</h1><p>iMedu — özbek tilidagi tibbiyot platformasi. Tanani qatlamma-qatlam oçing, söng darsini öqib, testini yeçing.</p><div class="acts"><a class="btn" data-app="">Örganişni boşlaş</a><a class="btn line" href="#atlas">3D tanani oçiş</a></div></div></section>
-  <section class="ch"><div><h2>Muskullar</h2><p>Tanada 600 dan ortiq skelet muskuli bor. Ular birgalikda tana vaznining taxminan 40 foizini taşkil qiladi. Oq qismlari — paylar.</p></div></section>
-  <section class="ch"><div><h2>Skelet</h2><p>Katta odamda odatda 206 ta suyak bor. Ular tanani kötaradi, içki a’zolarni himoya qiladi va qon hujayralarini hosil qiladi.</p></div></section>
-  <section class="ch"><div><h2>Qon tomirlar</h2><p>Yurak tinç holatda minutiga taxminan 5 litr qon haydaydi. Qizil — arteriyalar, kök — venalar.</p></div></section>
-  <section class="ch"><div><h2>Içki a’zolar</h2><p>Har bir a’zo öz örnida turadi. 3D tanada ularni ajratib köring.</p></div></section>
-  <section class="ch"><div><h2>Miya</h2><p>Tana vaznining 2 foizi, lekin tinç holatda yurak haydagan qonning taxminan 15 foizini oladi.</p></div></section>
+  <section class="ch hero"><div><h1>Inson tanasi qanday tuzilgan?</h1><p>iMedu’da inson tanasini 3D modelda köring. A’zolar qanday işlaşini özbek tilidagi darslardan örganing va bilimingizni testlar bilan tekşiring.</p><div class="acts"><a class="btn" data-app="p--topics">Darslarni köriş</a><a class="btn line" href="#atlas">3D modelni oçiş</a></div></div></section>
+  <section class="ch"><div><h2>Muşaklar tanani qanday harakatga keltiradi?</h2><p>Qölingizni tirsakdan bukkaningizda yelkaning ikki boşli muşagi — biseps — qisqaradi. Modelda şu muşakni toping va uning pay orqali suyakka qanday birikişini köring.</p></div></section>
+  <section class="ch"><div><h2>Skelet tanaga qanday tayanç böladi?</h2><p>Voyaga yetgan odam skeletida odatda 206 ta suyak böladi. Umurtqa poğonasi tanaga tayanç beradi, kökrak qafasi esa yurak va öpkani himoya qiladi.</p></div></section>
+  <section class="ch"><div><h2>Qon tanada qanday aylanadi?</h2><p>Qon yurakdan arteriyalar orqali çiqadi va venalar orqali yurakka qaytadi. Eng mayda qon tomirlarida — kapillyarlarda — qon bilan töqimalar örtasida kislorod va boşqa moddalar almaşinadi.</p></div></section>
+  <section class="ch"><div><h2>Içki a’zolar qayerda joylaşgan?</h2><p>Yurak ikki öpka orasida joylaşgan. Jigar va oşqozon esa diafragmadan pastda. Modelda kökrak qafasi va qorin böşliğidagi a’zolar bir-biriga nisbatan qanday joylaşganini köring.</p></div></section>
+  <section class="ch"><div><h2>Boş miyaning qismlari qanday işlaydi?</h2><p>Ensa bölagi közdan kelgan köriş axborotini qayta işlaydi. Miyaça esa muvozanatni saqlaş va harakatlarni muvofiqlaştirişga yordam beradi. Modelda bu ikki qism qayerda joylaşganini köring.</p></div></section>
   <section id="atlas" aria-label="3D tanani tekşiriş">
-   <div class="lay"><h2>Endi özingiz oçing</h2><div class="gl" id="lay" role="group" aria-label="Qatlamlar"></div></div>
+   <div class="lay"><h2>3D model qatlamlari</h2><div class="gl" id="lay" role="group" aria-label="Qatlamlar"></div></div>
    <div class="card gl" id="card" aria-live="polite"></div>
    <div class="tools gl"><label for="cut">Kesim<input type="range" id="cut" min="0" max="100" value="46"></label><label for="exp">Ajratiş<input type="range" id="exp" min="0" max="100" value="0"></label><div><button type="button" id="zo" aria-label="Uzoqlaştiriş">−</button><button type="button" id="zi" aria-label="Yaqinlaştiriş">+</button></div></div>
   </section>
@@ -193,14 +194,19 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 </section>
 
 <section class="band lesson" id="dars"><div class="in">
- <div><h2>Kördingiz. Endi tuşunib oling.</h2><p class="lead">Har mavzuda sodda xulosa, töliq matn, izohli rasmlar va javobi tuşuntirilgan testlar bor. Hammasi özbek tilida.</p><div class="acts"><a class="btn" data-app="p--topics--03--sections--ch10">Yurak darsini oçiş</a></div></div>
- <div class="phone"><div><img src="assets/ekran-dars.webp" width="780" height="1600" alt="Ilovada “Yurakning ritmik qözğalişi” darsi" loading="lazy"></div></div>
+ <div><h2>Fiziologiya darslari</h2><p class="lead">Avval mavzuning qisqa xulosasini öqing, keyin töliq matn va izohli rasmlar bilan batafsil tanişing. Mavzu oxirida test yeçing va javoblar izohini körib çiqing.</p><div class="acts"><a class="btn" data-app="p--topics--03--sections--ch10">Yurak darsini oçiş</a></div></div>
+ <div class="phone"><div><img src="assets/ekran-dars.webp?v=2" width="780" height="1600" alt="Ilovada “Yurakning ritmik qözğalişi” darsi" loading="lazy"></div></div>
 </div></section>
 
-<section class="band sub" id="fan"><div class="in">
- <h2>Birinçi fan: fiziologiya</h2>
- <p class="lead">Ön tört mavzu tayyor, oxirgisi yozilmoqda. Keyingi tibbiyot fanlari ham şu yerga qöşiladi.</p>
- <div class="rail" id="rail" tabindex="0" aria-label="Fiziologiya mavzulari"></div>
+<section class="band ilova" id="ilova"><div class="in">
+ <h2>Ilovada nimalar bor</h2>
+ <p class="lead">Har bir mavzu bir xil tartibda: öqiş, rasmni köriş, test va natija.</p>
+ <div class="feats" tabindex="0" aria-label="Ilovada nimalar bor">
+  <figure><div class="phone"><div><img src="assets/ekran-mavzu.webp?v=2" width="780" height="1600" alt="Ilovada Yurak mavzusi va uning bölimlari" loading="lazy"></div></div><figcaption><h3>Bölimlarga ajratilgan mavzular</h3><p>Har bir mavzu kiçik bölimlarga bölingan. Qaysi bölimni öqiganingiz va qayerda qolganingiz körinib turadi.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-rasm.webp?v=2" width="780" height="1600" alt="Ilovada Yurakning ötkazuvçi tizimi rasmi" loading="lazy"></div></div><figcaption><h3>Izohli rasmlar</h3><p>Rasmdagi har bir qism raqam bilan izohlangan. Kattalaştirib, mayda qismlarini ham köring.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-test.webp?v=2" width="780" height="1600" alt="Ilovada yurak mavzusidan töğri yeçilgan test savoli va izohi" loading="lazy"></div></div><figcaption><h3>Javobi tuşuntirilgan testlar</h3><p>Javobingizni tekşiring: töğri variant yaşil böladi, ostida izoh va qaysi bobdan ekani çiqadi.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-statistika.webp?v=2" width="780" height="1600" alt="Ilovada öqiş statistikasi sahifasi" loading="lazy"></div></div><figcaption><h3>Öqiş statistikasi</h3><p>Qança vaqt öqiganingiz, neçta bölim tugatganingiz va testlardagi aniqligingiz bir joyda.</p></figcaption></figure>
+ </div>
 </div></section>
 
 <section class="band faq" id="savollar"><div class="in">
@@ -217,20 +223,19 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 </main>
 <footer><div class="in">
  <div class="fb"><a class="logo" href="#top" aria-label="iMedu"><img src="assets/imedu-mono-192.png?v=2" alt="" width="36" height="36"><img src="assets/imedu-wordmark.png?v=2" alt="iMedu" width="76" height="22"></a><p>Tibbiyotni özbek tilida, içidan körib örganing.</p></div>
- <nav aria-label="Sahifa"><h3>Sahifa</h3><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#fan">Fanlar</a><a href="#savollar">Savollar</a></nav>
+ <nav aria-label="Sahifa"><h3>Sahifa</h3><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#savollar">Savollar</a></nav>
  <nav aria-label="Fiziologiya" id="fmav"><h3>Fiziologiya</h3></nav>
  <div class="fo"><p>© 2026 iMedu. Öquv materiali, tibbiy maslahat emas.</p><a href="litsenziya.html">Litsenziyalar</a></div>
 </div></footer>
 
 <script type="module">
-import { tana } from './assets/tana/tana.js?v=6';
+import { tana } from './assets/tana/tana.js?v=7';
 const APP='https://shaxriyor696.github.io/DrBek/'; // ilova manzili
 const $=i=>document.getElementById(i), link=h=>APP+(h?'#'+h:'');
 document.querySelectorAll('[data-app]').forEach(a=>a.href=link(a.dataset.app));
 const MAV=['Hujayra','Membrana, nerv va muşak','Yurak','Qon aylaniş','Buyraklar','Qon va immunitet','Nafas oliş','Aviatsiya, kosmos va çuqur suv','Nerv tizimi va sezgilar','Maxsus sezgilar','Harakat va oliy nerv faoliyati','Oşqozon içak tizimi','Moddalar almaşinuvi','Endokrin tizim'];
 const nn=i=>String(i+1).padStart(2,'0');
 $('fmav').insertAdjacentHTML('beforeend',MAV.map((t,i)=>`<a href="${link('p--topics--'+nn(i))}">${t}</a>`).join(''));
-$('rail').innerHTML=MAV.map((t,i)=>`<a href="${link('p--topics--'+nn(i))}"><img src="assets/mavzu-${nn(i)}.webp?v=2" width="560" height="560" alt="" loading="lazy"><div><h3>${t}</h3><span class="get">Oçiş</span></div></a>`).join('');
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, cv=$('cv'), stage=$('stage'), chs=[...document.querySelectorAll('.chs>section')];
 const off={teri:0,muskul:0,suyak:0,arteriya:0,vena:0,azo:0,yurak:0,miya:0}, all={teri:0,muskul:1,suyak:1,arteriya:1,vena:1,azo:1,yurak:1,miya:1};
@@ -247,7 +252,7 @@ const BOSH=1.745; // boş tepasi (m)
 const LB={3:[['yurak',/^wall of .*ventricle/i,'Yurak'],['yurak',/^arch of aorta/i,'Aorta yoyi'],['yurak',/^superior vena cava/i,'Yuqori kovak vena'],['arteriya',/left common carotid/i,'Uyqu arteriyasi']],
  4:[['azo',/^trachea/i,'Traxeya',0,.033],['azo',/segment (VIII|V)$/i,'Jigar'],['azo',/^stomach/i,'Oşqozon',.05,.017],['azo',/inferior lobe of left lung/i,'Öpka'],['azo',/^spleen/i,'Taloq',.026,0],['azo',/^transverse colon/i,'Yöğon içak'],['azo',/^left testis/i,'Moyak'],['yurak',/^wall of .*ventricle/i,'Yurak']],
  5:[['miya',/cerebellum/i,'Miyaça',[.049,1.582,-.059]],['miya',/left occipital lobe/i,'Ensa bölagi',[.04,1.62,-.0985]],['miya',/left middle frontal gyrus/i,'Peşona bölagi',[.0435,1.6635,.03]],['miya',/left middle temporal gyrus/i,'Çakka bölagi',[.067,1.6115,-.0195]],['miya',/left supramarginal gyrus/i,'Tepa bölagi',[.06,1.665,-.05]]]};
-const LAY=[['muskul','Muskullar','#d35a4e'],['suyak','Skelet','#d3bd8c'],['tomir','Qon tomirlar','#4f80e8',['arteriya','vena']],['azo','Içki a’zolar','#e08a5a',['azo','yurak']],['miya','Miya','#dc9a86'],['teri','Teri','#c98f72']];
+const LAY=[['muskul','Muşaklar','#d35a4e'],['suyak','Skelet','#d3bd8c'],['tomir','Qon tomirlari','#4f80e8',['arteriya','vena']],['azo','Içki a’zolar','#e08a5a',['azo','yurak']],['miya','Boş miya','#dc9a86'],['teri','Teri','#c98f72']];
 
 let ready=0,T=null,cur=null,drag=0,tilt=0,zoom=1,sel=null,quiz=null,first=0,seen=true,lastT=0,slow=0,mx=0;
 // eco — telefon, planşet yoki kuçsiz kompyuter: faqat harakat paytida çiziladi, töxtaganda esa töliq aniqlikda bir kadr
@@ -271,7 +276,7 @@ const target=p=>{const i=Math.floor(p),f=p-i,t=ease(Math.min(1,Math.max(0,(f-.5)
  const u=i>=6?1:i===5?t:0;if(u>0){for(const k in off)s.vis[k]=mix(a.vis[k],on[k],i>=6?1:t);const c=+$('cut').value/100;s.cut=mix(.16,-.1,c*u);if(c<.01)s.cut=9;s.ex=mix(i>=6?0:a.ex,$('exp').value/100,u)}
  s.ui=u;return s};
 
-const SEG=['Muskul','Skelet','Tomir','A’zolar','Miya'],seg=$('seg');let segN=-1;
+const SEG=['Muşaklar','Skelet','Qon tomirlari','Içki a’zolar','Boş miya'],seg=$('seg');let segN=-1;
 seg.insertAdjacentHTML('beforeend',SEG.map(x=>`<button type="button">${x}</button>`).join(''));
 const segB=[...seg.querySelectorAll('button')];segB.forEach((b,i)=>b.onclick=()=>scrollTo({top:$('story').offsetTop+chs[i+1].offsetTop+chs[i+1].offsetHeight*.2}));
 const setSeg=p=>{const n=p>.62&&p<5.75?Math.min(4,Math.max(0,Math.floor(p+.25)-1)):-1;if(n===segN)return;segN=n;seg.classList.toggle('on',n>=0);if(n<0)return;segB.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const b=segB[n],k=seg.querySelector('i');k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft}px)`};addEventListener('resize',()=>segN=-1);
@@ -352,10 +357,10 @@ function paintFrame(g,t,ts,dt){
 // Karta, tanlaş va oyun
 const side=p=>/^right|\bright\b/i.test(p.en)?'Öng':/^left|\bleft\b/i.test(p.en)?'Çap':'';
 const paint=()=>{dirty=1;T.flag((s,i)=>sel&&sel.s===s&&(sel.i===i||(quiz&&T.meta.sys[s].parts[i][5]===sel.l))?1:0)};
-const show=p=>{sel=p;const[n,d,,tp]=T.meta.lugat[p.l];$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">Darsini öqiş</a>`:'<button type="button" class="btn">Meni sina</button>');
+const show=p=>{sel=p;const[n,d,,tp]=T.meta.lugat[p.l];$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">Darsini öqiş</a>`:'<button type="button" class="btn">Maşqni boşlaş</button>');
  const c=$('card');c.querySelector('h3').textContent=n;c.querySelector('em').textContent=(side(p)?side(p)+' tomon · ':'')+p.en;c.querySelector('p').textContent=d;const b=c.querySelector('button');if(b)b.onclick=play;paint()};
-const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML='<h3>Istalgan qismni bosing</h3><p>Nomi va vazifasi şu yerda çiqadi. Yoki bilimingizni sinab köring: biz aytamiz, siz tanadan topasiz.</p><button type="button" class="btn">Meni sina</button>';$('card').querySelector('button').onclick=play};
-const GOAL=['Jigar','Taloq','Buyrak','Son suyagi','Deltasimon muskul','Oşqozon','Kurak suyagi','Aorta','Siydik pufagi (qovuq)','Tizza qopqoği'];
+const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML='<h3>Modeldan biror qismni tanlang</h3><p>Tanlagan qismingizning nomi va vazifasi şu yerda körinadi. Maşqda esa nomi berilgan qismni modeldan topasiz.</p><button type="button" class="btn">Maşqni boşlaş</button>';$('card').querySelector('button').onclick=play};
+const GOAL=['Jigar','Taloq','Buyrak','Son suyagi','Deltasimon muşak','Oşqozon','Kurak suyagi','Aorta','Siydik pufagi (qovuq)','Tizza qopqoği'];
 const sysOn=s=>{LAY.forEach((l,i)=>{if((l[3]||[l[0]]).includes(s)&&!on[s])$('lay').querySelectorAll('button')[i].click()})};
 function play(){quiz={list:GOAL.slice().sort(()=>Math.random()-.5).slice(0,5),n:0,ok:0};ask()}
 function ask(){sel=null;paint();if(quiz.n>=5){const k=quiz.ok;$('card').innerHTML=`<h3>${k} / 5 topdingiz</h3><p>${k===5?'Ajoyib. Endi darslarga öting.':'Qatlamlarni oçib, yana bir bor urinib köring.'}</p><button type="button" class="btn">Qaytadan</button>`;quiz=null;$('card').querySelector('button').onclick=play;return}
