@@ -43,6 +43,9 @@ header{position:fixed;left:var(--g);right:var(--g);top:var(--top);z-index:6;max-
 .logo img:first-child{width:34px;border-radius:8px}.logo img:last-child{height:21px;width:auto}
 header nav{display:flex;gap:4px}header nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 15px;border-radius:99px;transition:background .2s}header nav a:hover{background:var(--fill)}
 header .btn{min-height:46px;padding:0 21px;font-size:16px}
+.lang{position:relative;margin-left:-14px}.lb{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:99px;background:none;font-weight:600;font-size:15px;letter-spacing:.02em}.lb:hover,.lang.on .lb{background:var(--fill)}.fl{display:block;flex:none;width:24px;height:17px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 .5px #0b1f3f33}.fl svg{display:block;width:100%;height:100%}#langf{display:contents}.lb .chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .2s}.lang.on .lb .chev{transform:rotate(180deg)}
+.lm{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;padding:6px;border-radius:20px;background:#fff;box-shadow:0 0 0 .5px #0b1f3f1f,0 16px 40px #0b1f3f2e;display:grid;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .18s,transform .25s var(--spring),visibility .18s}.lang.on .lm{opacity:1;visibility:visible;transform:none}
+.lm button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:none;text-align:left;font-size:16px}.lm button:hover{background:var(--group)}.lm .fl{width:26px;height:18px}.lm .nm{flex:1}.lm b{font-size:12px;color:var(--soft);font-weight:600;letter-spacing:.04em}.lm [aria-checked=true]{background:var(--fill);color:var(--teal);font-weight:600}.lm [aria-checked=true] b{color:var(--teal)}
 
 .story{position:relative;background:var(--bg)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(62vw 88vh at 68% 46%,#dce8f6,#eaf2fb 42%,var(--bg) 96%)}
@@ -132,7 +135,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 @media(max-width:1000px){header nav{display:none}.ch:not(.hero)>div{width:38vw}}
 @media(max-width:760px){
  :root{--nav:58px;--top:10px}
- header{padding:0 7px 0 15px}header .btn{min-height:44px;padding:0 18px}
+ header{padding:0 7px 0 15px;gap:6px}header .btn{min-height:44px;padding:0 18px}.lang{margin-left:0}.lb{padding:0 9px;gap:5px}
  .band{padding-top:48px;padding-bottom:48px;scroll-margin-top:72px}.faq{padding-top:0;scroll-margin-top:92px}
  .ch>div{justify-content:flex-end;padding-bottom:24px}
  .ch:not(.hero)>div{padding-bottom:96px;width:100%}
@@ -174,6 +177,7 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 <header class="gl">
  <a class="logo" href="#top" aria-label="iMedu"><img src="assets/imedu-mono-192.png?v=2" alt="" width="36" height="36"><img src="assets/imedu-wordmark.png?v=2" alt="iMedu" width="76" height="22"></a>
  <nav aria-label="Sahifa bölimlari"><a href="#atlas">3D tana</a><a href="#dars">Darslar</a><a href="#savollar">Savollar</a></nav>
+ <div class="lang" id="lang"></div>
  <a class="btn" data-app="">Ilovani oçiş</a>
 </header>
 
@@ -236,6 +240,8 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 
 <script type="module">
 import { tana } from './assets/tana/tana.js?v=7';
+import { t, lang, apply, menu, onLang } from './assets/i18n.js?v=3';
+menu();apply();
 const APP='https://shaxriyor696.github.io/DrBek/'; // ilova manzili
 const $=i=>document.getElementById(i), link=h=>APP+(h?'#'+h:'');
 document.querySelectorAll('[data-app]').forEach(a=>a.href=link(a.dataset.app));
@@ -263,7 +269,7 @@ let eco=innerWidth<=760||matchMedia('(pointer:coarse)').matches,lo=eco?2:Math.mi
 const hi=()=>Math.min(devicePixelRatio||1,3,Math.sqrt(3.4e6/(stage.clientWidth*stage.clientHeight||1)));
 const setEco=()=>{eco=true;document.documentElement.classList.add('eco')};if(eco)setEco();addEventListener('scroll',()=>scT=performance.now(),{passive:true});
 const on={...all}, mob=()=>innerWidth<=760;
-$('lay').insertAdjacentHTML('beforeend',LAY.map(l=>`<button type="button" role="switch" aria-checked="${!!on[(l[3]||[l[0]])[0]]}" style="--c:${l[2]}"><i></i>${l[1]}</button>`).join(''));
+$('lay').insertAdjacentHTML('beforeend',LAY.map(l=>`<button type="button" role="switch" aria-checked="${!!on[(l[3]||[l[0]])[0]]}" style="--c:${l[2]}"><i></i><span>${t(l[1])}</span></button>`).join(''));
 [...$('lay').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{const g=LAY[i][3]||[LAY[i][0]],v=on[g[0]]?0:1;g.forEach(s=>on[s]=v&&s==='teri'?.6:v);b.setAttribute('aria-checked',!!v)});
 
 // Qaysi sahnadamiz: 0..6 (kasr bilan)
@@ -280,12 +286,12 @@ const target=p=>{const i=Math.floor(p),f=p-i,t=ease(Math.min(1,Math.max(0,(f-.5)
  s.ui=u;return s};
 
 const SEG=['Muşaklar','Skelet','Qon tomirlari','Içki a’zolar','Boş miya'],seg=$('seg');let segN=-1;
-seg.insertAdjacentHTML('beforeend',SEG.map(x=>`<button type="button">${x}</button>`).join(''));
+seg.insertAdjacentHTML('beforeend',SEG.map(x=>`<button type="button">${t(x)}</button>`).join(''));
 const segB=[...seg.querySelectorAll('button')];segB.forEach((b,i)=>b.onclick=()=>scrollTo({top:$('story').offsetTop+chs[i+1].offsetTop+chs[i+1].offsetHeight*.2}));
 const setSeg=p=>{const n=p>.62&&p<5.75?Math.min(4,Math.max(0,Math.floor(p+.25)-1)):-1;if(n===segN)return;segN=n;seg.classList.toggle('on',n>=0);if(n<0)return;segB.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const b=segB[n],k=seg.querySelector('i');k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft}px)`};addEventListener('resize',()=>segN=-1);
 for(const e of[$('cut'),$('exp')]){const f=()=>e.style.setProperty('--v',e.value+'%');e.addEventListener('input',f);f()}
 const labs=$('labs');let labFor=-1,lb=[];
-const setLabs=i=>{if(labFor===i)return;labFor=i;labs.innerHTML='';lb=(LB[i]||[]).map(([s,r,t,dx=0,dy=0])=>{let p=T.parts.find(p=>p.s===s&&r.test(p.en));if(!p)return null;p={...p,c:dx[0]?dx:[p.c[0]+dx,p.c[1]+dy,p.c[2]]};const e=document.createElement('div');e.className='lab';e.textContent=t;labs.append(e);return{e,p}}).filter(Boolean)};
+const tr=t;const setLabs=i=>{if(labFor===i)return;labFor=i;labs.innerHTML='';lb=(LB[i]||[]).map(([s,r,t,dx=0,dy=0])=>{let p=T.parts.find(p=>p.s===s&&r.test(p.en));if(!p)return null;p={...p,c:dx[0]?dx:[p.c[0]+dx,p.c[1]+dy,p.c[2]]};const e=document.createElement('div');e.className='lab';e.dataset.k=t;e.textContent=tr(t);labs.append(e);return{e,p}}).filter(Boolean)};
 
 // Telefon: surib köriladigan sahnalar oldindan çizilgan töliq sifatli kadrlar; jonli 3D faqat oxirgi bölimda
 const PHONE=mob(),LP={3:[['Yurak',.0217,.3901],['Aorta yoyi',.0075,.3403],['Yuqori kovak vena',-.0068,.3449],['Uyqu arteriyasi',.0109,.3146]],
@@ -323,13 +329,13 @@ function telefon(p,t){
  kadr.forEach((m,k)=>{const i=k+1;if(p>i-1.7)olib(m,i);const a=i===1?cl((p-.3)/.16):ease(cl((p-i+.5)/.4)),b=i===6?(live?1:0):ease(cl((p-i-.55)/.4));st(m,m._a=a*(1-b));if(a&&b<1)m.style.transform=`translateX(-50%) scale(${(1+.05*Math.max(0,i-p,p-i-.5)).toFixed(4)})`});
  st(cv,live?ease(cl((p-5.5)/.4)):0);setSeg(p);
  txt.forEach((d,i)=>{const a=p-i;st(d,i===0?cl(1-Math.max(0,a-.16)*5.5):Math.min(cl((a+.12)*7),cl((.72-a)*6)))});st($('atlas'),cl((p-5.8)*6));
- const li=LP[Math.floor(p)]&&p%1<.5?Math.floor(p):-1;if(labFor!==li){labFor=li;labs.innerHTML='';lb=(LP[li]||[]).map(([x,X,Y],j)=>{const e=document.createElement('div');e.className='lab';e.textContent=x;labs.append(e);return{e,X,Y,d:SUR[li][j]}})}
+ const li=LP[Math.floor(p)]&&p%1<.5?Math.floor(p):-1;if(labFor!==li){labFor=li;labs.innerHTML='';lb=(LP[li]||[]).map(([x,X,Y],j)=>{const e=document.createElement('div');e.className='lab';e.dataset.k=x;e.textContent=tr(x);labs.append(e);return{e,X,Y,d:SUR[li][j]}})}
  if(li>0)yoz(p)}
 // yozuvlar tana bilan birga suriladi
 const yoz=p=>{const W=stage.clientWidth,H=stage.clientHeight,v=vid[labFor-1],q=v?.f?v.f*yol(v.currentTime):0;labLay(lb.map(l=>({l,b:W/2+l.X*H,x:W/2+(l.X+l.d*q)*H,y:82+(l.Y-.111)*H})),p%1<.45)};
 // A’zolar sahnasida yozuvlar a’zolarni tösmasin: ikki çetda ustun bölib turadi
 const labLay=(pts,vis)=>{const W=stage.clientWidth,ust=labFor===4,xa=Math.min(...pts.map(o=>o.b??o.x)),xb=Math.max(...pts.map(o=>o.b??o.x)),cx=pts.reduce((a,o)=>a+(o.b??o.x),0)/pts.length;
-  for(const sd of[0,1]){const c=pts.filter(o=>(ust?+/^(Öpka|Oşqozon|Taloq)$/.test(o.l.e.textContent):(o.b??o.x)<cx?0:1)===sd).sort((a,b)=>a.y-b.y);let py=-99;for(const o of c){const yy=Math.max(o.y-14,py+(mob()?25:32));py=yy;const e=o.l.e,g2=mob()?26:54,ww=e._w||=e.offsetWidth;e.className='lab'+(sd?'':' l');let x=ust?(sd?xb+g2*.8:xa-g2*.8-ww):sd?o.x+g2:o.x-g2-ww;x=Math.max(8,Math.min(W-ww-8,x));e.style.setProperty('--w',Math.max(0,(sd?x-o.x:o.x-x-ww)-(ust?0:2))+'px');e.style.transform=`translate(${x}px,${yy}px)`;e.style.opacity=vis?1:0}}};
+  for(const sd of[0,1]){const c=pts.filter(o=>(ust?+/^(Öpka|Oşqozon|Taloq)$/.test(o.l.e.dataset.k):(o.b??o.x)<cx?0:1)===sd).sort((a,b)=>a.y-b.y);let py=-99;for(const o of c){const yy=Math.max(o.y-14,py+(mob()?25:32));py=yy;const e=o.l.e,g2=mob()?26:54,ww=e._w||=e.offsetWidth;e.className='lab'+(sd?'':' l');let x=ust?(sd?xb+g2*.8:xa-g2*.8-ww):sd?o.x+g2:o.x-g2-ww;x=Math.max(8,Math.min(W-ww-8,x));e.style.setProperty('--w',Math.max(0,(sd?x-o.x:o.x-x-ww)-(ust?0:2))+'px');e.style.transform=`translate(${x}px,${yy}px)`;e.style.opacity=vis?1:0}}};
 
 function frame(t){requestAnimationFrame(frame);if(!seen)return;let p=where();if(PHONE){telefon(p,t);if(p<5.4)return;p=6}if(!T)return;
  const dt=Math.min(.05,(t-lastT)/1000||.016);lastT=t;const g=target(p),ts=t/1000;
@@ -358,19 +364,20 @@ function paintFrame(g,t,ts,dt){
  dirty=0}
 
 // Karta, tanlaş va oyun
-const side=p=>/^right|\bright\b/i.test(p.en)?'Öng':/^left|\bleft\b/i.test(p.en)?'Çap':'';
+const side=p=>/^right|\bright\b/i.test(p.en)?t('Öng'):/^left|\bleft\b/i.test(p.en)?t('Çap'):'';
+let LG=null;const LGC={};const W=l=>(LG&&LG[l])||T.meta.lugat[l],nm=l=>W(l)[0],ds=l=>W(l)[1],gi=g=>T.meta.lugat.findIndex(x=>x[0]===g);
 const paint=()=>{dirty=1;T.flag((s,i)=>sel&&sel.s===s&&(sel.i===i||(quiz&&T.meta.sys[s].parts[i][5]===sel.l))?1:0)};
-const show=p=>{sel=p;const[n,d,,tp]=T.meta.lugat[p.l];$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">Darsini öqiş</a>`:'<button type="button" class="btn">Maşqni boşlaş</button>');
- const c=$('card');c.querySelector('h3').textContent=n;c.querySelector('em').textContent=(side(p)?side(p)+' tomon · ':'')+p.en;c.querySelector('p').textContent=d;const b=c.querySelector('button');if(b)b.onclick=play;paint()};
-const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML='<h3>Modeldan biror qismni tanlang</h3><p>Tanlagan qismingizning nomi va vazifasi şu yerda körinadi. Maşqda esa nomi berilgan qismni modeldan topasiz.</p><button type="button" class="btn">Maşqni boşlaş</button>';$('card').querySelector('button').onclick=play};
+const show=p=>{sel=p;const[,,,tp]=T.meta.lugat[p.l],n=nm(p.l),d=ds(p.l);$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">${t('Darsini öqiş')}</a>`:`<button type="button" class="btn">${t('Maşqni boşlaş')}</button>`);
+ const c=$('card');c.querySelector('h3').textContent=n;c.querySelector('em').textContent=(side(p)?side(p)+' '+t('tomon')+' · ':'')+p.en;c.querySelector('p').textContent=d;const b=c.querySelector('button');if(b)b.onclick=play;paint()};
+const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML=`<h3>${t('Modeldan biror qismni tanlang')}</h3><p>${t('Tanlagan qismingizning nomi va vazifasi şu yerda körinadi. Maşqda esa nomi berilgan qismni modeldan topasiz.')}</p><button type="button" class="btn">${t('Maşqni boşlaş')}</button>`;$('card').querySelector('button').onclick=play};
 const GOAL=['Jigar','Taloq','Buyrak','Son suyagi','Deltasimon muşak','Oşqozon','Kurak suyagi','Aorta','Siydik pufagi (qovuq)','Tizza qopqoği'];
 const sysOn=s=>{LAY.forEach((l,i)=>{if((l[3]||[l[0]]).includes(s)&&!on[s])$('lay').querySelectorAll('button')[i].click()})};
 function play(){quiz={list:GOAL.slice().sort(()=>Math.random()-.5).slice(0,5),n:0,ok:0};ask()}
-function ask(){sel=null;paint();if(quiz.n>=5){const k=quiz.ok;$('card').innerHTML=`<h3>${k} / 5 topdingiz</h3><p>${k===5?'Ajoyib. Endi darslarga öting.':'Qatlamlarni oçib, yana bir bor urinib köring.'}</p><button type="button" class="btn">Qaytadan</button>`;quiz=null;$('card').querySelector('button').onclick=play;return}
+function ask(){sel=null;paint();if(quiz.n>=5){const k=quiz.ok;$('card').innerHTML=`<h3>${lang==='uz'?k+' / 5 topdingiz':lang==='ru'?'Найдено: '+k+' из 5':'You found '+k+' of 5'}</h3><p>${t(k===5?'Ajoyib. Endi darslarga öting.':'Qatlamlarni oçib, yana bir bor urinib köring.')}</p><button type="button" class="btn">${t('Qaytadan')}</button>`;quiz=null;$('card').querySelector('button').onclick=play;return}
  const g=quiz.list[quiz.n];T.parts.filter(p=>T.meta.lugat[p.l][0]===g).slice(0,1).forEach(p=>sysOn(p.s));
- $('card').innerHTML=`<h3>Toping: ${g}</h3><em>${quiz.n+1} / 5</em><p>Tanani aylantiring, ustki qatlamlarni oling yoki kesimni suring, söng a’zoni bosing.</p><button type="button" class="btn">Körsating</button>`;$('card').querySelector('button').onclick=()=>judge(null)}
+ $('card').innerHTML=`<h3>${t('Toping')}: ${nm(gi(g))}</h3><em>${quiz.n+1} / 5</em><p>${t('Tanani aylantiring, ustki qatlamlarni oling yoki kesimni suring, söng a’zoni bosing.')}</p><button type="button" class="btn">${t('Körsating')}</button>`;quiz.wait=0;$('card').querySelector('button').onclick=()=>judge(null)}
 function judge(p){const g=quiz.list[quiz.n],ok=p&&T.meta.lugat[p.l][0]===g,r=ok?p:T.parts.find(q=>T.meta.lugat[q.l][0]===g);if(ok)quiz.ok++;sel=r;paint();if(!ok&&r.s!=='muskul'&&+$('cut').value<55){$('cut').value=60;$('cut').dispatchEvent(new Event('input'))}
- $('card').innerHTML=`<h3>${ok?'Töğri!':'Mana şu yerda'}</h3><em></em><p></p><button type="button" class="btn">Keyingisi</button>`;$('card').querySelector('em').textContent=g+(p&&!ok?' · siz bosdingiz: '+T.meta.lugat[p.l][0]:'');$('card').querySelector('p').textContent=T.meta.lugat[r.l][1];$('card').querySelector('button').onclick=()=>{quiz.n++;ask()};quiz.wait=1}
+ $('card').innerHTML=`<h3>${t(ok?'Töğri!':'Mana şu yerda')}</h3><em></em><p></p><button type="button" class="btn">${t('Keyingisi')}</button>`;$('card').querySelector('em').textContent=nm(gi(g))+(p&&!ok?' · '+t('siz bosdingiz')+': '+nm(p.l):'');$('card').querySelector('p').textContent=ds(r.l);$('card').querySelector('button').onclick=()=>{quiz.n++;ask()};quiz.wait=1}
 
 let dn=null;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1});
@@ -382,9 +389,14 @@ cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.15,ArrowRight:.15}[e.key]
 const zm=k=>zoom=Math.max(.8,Math.min(4.5,zoom*k));$('zi').onclick=()=>zm(1.35);$('zo').onclick=()=>zm(1/1.35);
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
 
+// Til almaşganda: 3D yozuvlar, tugmalar, kartoçka va qismlar lug‘ati
+const loadLG=async l=>{if(l==='uz'){LG=null;return}LG=LGC[l]||null;if(!LGC[l])try{LG=LGC[l]=await(await fetch(`assets/tana/lugat-${l}.json?v=1`)).json()}catch{LG=null}};
+const relang=async l=>{segB.forEach((b,i)=>b.textContent=t(SEG[i]));segN=-1;$('lay').querySelectorAll('button>span').forEach((e,i)=>e.textContent=t(LAY[i][1]));labs.querySelectorAll('.lab').forEach(e=>{e.textContent=t(e.dataset.k);e._w=0});tp=-1;
+ await loadLG(l);if(l!==lang||!ready)return;if(sel&&!quiz)show(sel);else if(quiz&&!quiz.wait)ask();else if(!quiz)intro()};
+onLang(relang);const lg0=loadLG(lang);
 async function start(){
-try{T=await tana(cv,{base:'assets/tana/',lite:eco,onProgress:f=>{if(PHONE)$('card').innerHTML=`<h3>3D tana yuklanmoqda</h3><p>${Math.round(f*100)}%</p>`;else $('bar').style.width=f*100+'%'}});if(!PHONE){cv.style.opacity=0;requestAnimationFrame(frame)}await T.ready;intro();ready=1;meas();if(!PHONE)$('bar').style.opacity=0;if(calm)T.still=true}
-catch(e){console.error(e);T=null;if(PHONE){$('card').innerHTML='<h3>3D oçilmadi</h3><p>Brauzeringizni yangilab köring. Darslar 3D siz ham işlaydi.</p>';return}$('foto').style='';document.documentElement.classList.add('no3d');$('bar').remove()}}
+try{T=await tana(cv,{base:'assets/tana/',lite:eco,onProgress:f=>{if(PHONE)$('card').innerHTML=`<h3>${t('3D tana yuklanmoqda')}</h3><p>${Math.round(f*100)}%</p>`;else $('bar').style.width=f*100+'%'}});if(!PHONE){cv.style.opacity=0;requestAnimationFrame(frame)}await T.ready;await lg0;intro();ready=1;meas();if(!PHONE)$('bar').style.opacity=0;if(calm)T.still=true}
+catch(e){console.error(e);T=null;if(PHONE){$('card').innerHTML=`<h3>${t('3D oçilmadi')}</h3><p>${t('Brauzeringizni yangilab köring. Darslar 3D siz ham işlaydi.')}</p>`;return}$('foto').style='';document.documentElement.classList.add('no3d');$('bar').remove()}}
 if(PHONE){$('bar').remove();requestAnimationFrame(frame)}else start();
 </script>
 </body>
