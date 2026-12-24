@@ -206,17 +206,17 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
 
 <section class="band lesson" id="dars"><div class="in">
  <div><h2>Fiziologiya darslari</h2><p class="lead">Avval mavzuning qisqa xulosasini öqing, keyin töliq matn va izohli rasmlar bilan batafsil tanişing. Mavzu oxirida test yeçing va javoblar izohini körib çiqing.</p><div class="acts"><a class="btn" data-app="p--topics--03--sections--ch10">Yurak darsini oçiş</a></div></div>
- <div class="phone"><div><img src="assets/ekran-dars.webp?v=2" width="780" height="1600" alt="Ilovada “Yurakning ritmik qözğalişi” darsi" loading="lazy"></div></div>
+ <div class="phone"><div><img src="assets/ekran-dars.webp?v=3" width="780" height="1600" alt="Ilovada “Yurakning ritmik qözğalişi” darsi" loading="lazy"></div></div>
 </div></section>
 
 <section class="band ilova" id="ilova"><div class="in">
  <h2>Ilovada nimalar bor</h2>
  <p class="lead">Har bir mavzu bir xil tartibda: öqiş, rasmni köriş, test va natija.</p>
  <div class="feats" tabindex="0" aria-label="Ilovada nimalar bor">
-  <figure><div class="phone"><div><img src="assets/ekran-mavzu.webp?v=2" width="780" height="1600" alt="Ilovada Yurak mavzusi va uning bölimlari" loading="lazy"></div></div><figcaption><h3>Bölimlarga ajratilgan mavzular</h3><p>Qayerda qolganingiz doim körinib turadi.</p></figcaption></figure>
-  <figure><div class="phone"><div><img src="assets/ekran-rasm.webp?v=2" width="780" height="1600" alt="Ilovada Yurakning ötkazuvçi tizimi rasmi" loading="lazy"></div></div><figcaption><h3>Izohli rasmlar</h3><p>Har bir qism raqam bilan izohlangan.</p></figcaption></figure>
-  <figure><div class="phone"><div><img src="assets/ekran-test.webp?v=2" width="780" height="1600" alt="Ilovada yurak mavzusidan töğri yeçilgan test savoli va izohi" loading="lazy"></div></div><figcaption><h3>Javobi tuşuntirilgan testlar</h3><p>Har bir javob ostida qisqa izoh bor.</p></figcaption></figure>
-  <figure><div class="phone"><div><img src="assets/ekran-statistika.webp?v=2" width="780" height="1600" alt="Ilovada öqiş statistikasi sahifasi" loading="lazy"></div></div><figcaption><h3>Öqiş statistikasi</h3><p>Vaqt, bölimlar va natijalar bir joyda.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-mavzu.webp?v=3" width="780" height="1600" alt="Ilovada Yurak mavzusi va uning bölimlari" loading="lazy"></div></div><figcaption><h3>Bölimlarga ajratilgan mavzular</h3><p>Qayerda qolganingiz doim körinib turadi.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-rasm.webp?v=3" width="780" height="1600" alt="Ilovada Yurakning ötkazuvçi tizimi rasmi" loading="lazy"></div></div><figcaption><h3>Izohli rasmlar</h3><p>Har bir qism raqam bilan izohlangan.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-test.webp?v=3" width="780" height="1600" alt="Ilovada yurak mavzusidan töğri yeçilgan test savoli va izohi" loading="lazy"></div></div><figcaption><h3>Javobi tuşuntirilgan testlar</h3><p>Har bir javob ostida qisqa izoh bor.</p></figcaption></figure>
+  <figure><div class="phone"><div><img src="assets/ekran-statistika.webp?v=3" width="780" height="1600" alt="Ilovada öqiş statistikasi sahifasi" loading="lazy"></div></div><figcaption><h3>Öqiş statistikasi</h3><p>Vaqt, bölimlar va natijalar bir joyda.</p></figcaption></figure>
  </div>
 </div></section>
 
@@ -394,6 +394,9 @@ const loadLG=async l=>{if(l==='uz'){LG=null;return}LG=LGC[l]||null;if(!LGC[l])tr
 const relang=async l=>{segB.forEach((b,i)=>b.textContent=t(SEG[i]));segN=-1;$('lay').querySelectorAll('button>span').forEach((e,i)=>e.textContent=t(LAY[i][1]));labs.querySelectorAll('.lab').forEach(e=>{e.textContent=t(e.dataset.k);e._w=0});tp=-1;
  await loadLG(l);if(l!==lang||!ready)return;if(sel&&!quiz)show(sel);else if(quiz&&!quiz.wait)ask();else if(!quiz)intro()};
 onLang(relang);const lg0=loadLG(lang);
+// ilova rasmlari ham tanlangan tilda
+const EKR=[...document.querySelectorAll('img[src*="assets/ekran-"]')].map(i=>[i,i.getAttribute('src').replace(/\.webp.*$/,'')]);
+const ekr=l=>EKR.forEach(([i,b])=>{const u=`${b}${l==='uz'?'':'-'+l}.webp?v=3`;if(i.getAttribute('src')!==u)i.src=u});ekr(lang);onLang(ekr);
 async function start(){
 try{T=await tana(cv,{base:'assets/tana/',lite:eco,onProgress:f=>{if(PHONE)$('card').innerHTML=`<h3>${t('3D tana yuklanmoqda')}</h3><p>${Math.round(f*100)}%</p>`;else $('bar').style.width=f*100+'%'}});if(!PHONE){cv.style.opacity=0;requestAnimationFrame(frame)}await T.ready;await lg0;intro();ready=1;meas();if(!PHONE)$('bar').style.opacity=0;if(calm)T.still=true}
 catch(e){console.error(e);T=null;if(PHONE){$('card').innerHTML=`<h3>${t('3D oçilmadi')}</h3><p>${t('Brauzeringizni yangilab köring. Darslar 3D siz ham işlaydi.')}</p>`;return}$('foto').style='';document.documentElement.classList.add('no3d');$('bar').remove()}}
