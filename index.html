@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://imedu.uz/assets/og.jpg">
 <meta property="og:url" content="https://imedu.uz/">
 <link rel="canonical" href="https://imedu.uz/">
+<link rel="preload" as="image" href="assets/bosh-odam.webp?v=2" fetchpriority="high">
 <link rel="icon" type="image/png" href="assets/imedu-mono-64.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -320,7 +321,9 @@ const SUR={3:[-.0082,.0018,-.0043,-.001],4:[-.0014,.0094,.02,.016,.005,.0122,.00
 const yol=t=>{t%=8;if(t>4)t=8-t;const r=.5,v=1/3.5;return t<r?v*t*t/2/r:t>4-r?1-v*(4-t)**2/2/r:v*(t-r/2)};
 const vid=kadr.map(()=>null),VOK=PHONE&&!calm&&!navigator.connection?.saveData;let vt=0;
 const vol=i=>{const d=kadr[i-1];return d._v??=fetch(`assets/sahna/sahna-${i}.mp4?v=4`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.f=0;d.append(v);v.load();vid[i-1]=v}).catch(()=>{setTimeout(()=>d._v=null,4000)})};
-if(PHONE)addEventListener('load',async()=>{await olib(kadr[0],1);if(VOK)await vol(1);for(let i=2;i<7;i++)await olib(kadr[i-1],i);if(VOK)for(let i=2;i<6;i++)await vol(i)});
+// avval barça kadrlar (surganda kutib qolmasin), keyin 1-video, keyin 3D fayllar oldindan, oxirida qolgan videolar
+const isit=async()=>{if(navigator.connection?.saveData||loading)return;try{const m=await(await fetch('assets/tana/tana.json?v=7')).json();for(const s in m.sys){if(loading)return;await(await fetch(`assets/tana/${s}${eco?'.l.bin?v=6':'.bin?v=5'}`)).arrayBuffer()}}catch{}};
+if(PHONE)addEventListener('load',async()=>{for(let i=1;i<7;i++)await olib(kadr[i-1],i);if(VOK)await vol(1);await isit();if(VOK)for(let i=2;i<6;i++)await vol(i)});
 const yur=v=>{v.go=1;v.r=0;const ok=()=>v.r=1;v.requestVideoFrameCallback?v.requestVideoFrameCallback(ok):v.addEventListener('timeupdate',ok,{once:true});v.play().catch(e=>{if(v.go&&e.name==='NotAllowedError')v.go=2})};
 function video(p,t){
  const dt=Math.min(50,t-vt);vt=t;if(!VOK)return;
