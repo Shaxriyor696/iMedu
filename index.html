@@ -374,7 +374,7 @@ function paintFrame(g,t,ts,dt){
  let d=0;for(const k in g)if(k==='vis')for(const s in g.vis)d=Math.max(d,Math.abs(cur.vis[s]-g.vis[s])*.15);else if(typeof g[k]==='number')d=Math.max(d,Math.abs(cur[k]-g[k]));
  if(d<.0012){for(const s in g.vis)cur.vis[s]=g.vis[s];for(const k in g)if(k!=='vis')cur[k]=g[k]}
  const key=JSON.stringify(cur),mv=key!==paintFrame.k;paintFrame.k=key;
- if(mv){still=t;hq=0;size(PHONE?Math.min(hi(),2):lo);T.draw(cur,ts,1);if(dt>.024)slow++;else slow=Math.max(0,slow-.5);if(slow>8&&lo>1.25){lo=Math.max(1.25,lo-.25);slow=0}}
+ if(mv){still=t;hq=0;size(PHONE?Math.min(hi(),2):lo);T.draw(cur,ts,PHONE?0:1);if(dt>.024)slow++;else slow=Math.max(0,slow-.5);if(slow>8&&lo>1.25){lo=Math.max(1.25,lo-.25);slow=0}}
  else if((!hq||dirty)&&(dirty||(t-still>110&&t-scT>110))){size(PHONE?Math.min(hi(),2):hi());T.draw(cur,ts);hq=1}
  dirty=0}
 
