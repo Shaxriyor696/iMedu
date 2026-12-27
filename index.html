@@ -418,5 +418,6 @@ catch(e){console.error(e);T=null;if(PHONE){$('card').innerHTML=`<h3>${t('3D oçi
 if(PHONE){$('bar').remove();requestAnimationFrame(frame)}else start();
 </script>
 <script>/* telefonda: karta matni ko'paysa (tarjima yoki katta shrift), boshqaruv paneli va qatlamlar uning ustiga çiqmasin */(()=>{const c=document.getElementById('card'),t=document.querySelector('#atlas .tools'),l=document.querySelector('#atlas .lay'),m=matchMedia('(max-width:760px)');if(!c||!t||!l)return;const f=()=>{if(!m.matches){t.style.bottom=l.style.bottom='';l.parentNode.style.removeProperty('--fh');return}const b=16+c.offsetHeight+8;t.style.bottom=b+'px';const lb=b+t.offsetHeight+12;l.style.bottom=lb+'px';l.parentNode.style.setProperty('--fh',(lb+l.offsetHeight+60)+'px')};new ResizeObserver(f).observe(c);m.addEventListener('change',f);f()})()</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c644f43a6b9943be95956e9e39381403"}'></script>
 </body>
 </html>
