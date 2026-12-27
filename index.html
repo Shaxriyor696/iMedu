@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="assets/imedu-mono-64.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--group:#f2f6fb;--teal:#0b66d0;--mint:#cfe5fc;--ink:#0b1f3f;--soft:#4c5f7a;--line:#e2eaf4;--fill:#0b66d017;--sel:#ffc94d;
  --g:max(4vw,16px);--nav:64px;--top:14px;--spring:cubic-bezier(.3,1.35,.5,1);
@@ -146,13 +146,13 @@ footer h3{font-size:17px;font-weight:600;margin-bottom:6px}footer nav a{display:
  .ch .t{position:relative}.ch .t::before{content:"";position:absolute;z-index:-1;left:calc(var(--g)*-1);right:calc(var(--g)*-1);top:-84px;bottom:-150px;background:linear-gradient(#ffffff00,#ffffffeb 64px,#fff 96px,#fff calc(100% - 170px),#ffffff00)}
  .ch h1{font-size:clamp(34px,9.6vw,42px)}.ch h2{font-size:clamp(29px,8vw,36px)}.ch p{font-size:16.5px;line-height:1.45}
  .seg{top:calc(100svh - 72px);width:calc(100% - 2*var(--g));max-width:460px}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}
- #atlas::before{content:"";position:absolute;inset:auto 0 0;height:350px;background:linear-gradient(#ffffff00,#ffffff 26%)}
+ #atlas::before{content:"";position:absolute;inset:auto 0 0;height:var(--fh,350px);background:linear-gradient(#ffffff00,#ffffff 90px)}
  .lay{left:0;right:0;top:auto;bottom:190px;transform:none;width:auto}
  .lay h2{display:none}.lay>div{display:flex;gap:8px;overflow-x:auto;padding:4px var(--g);scrollbar-width:none;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
  .lay button{flex:none;width:auto;min-height:34px;padding:0 12px;font-size:13.5px;font-weight:500;gap:6px;border-radius:99px;background:#ffffffb3;color:var(--soft);box-shadow:0 0 0 .5px #0b1f3f26}.lay button::after,.lay button+button::before{display:none}.lay button i{opacity:.35;width:9px;height:9px}
  .lay button[aria-checked=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1.25px var(--teal)}.lay button[aria-checked=true] i{opacity:1}
- .card{left:var(--g);right:var(--g);top:auto;bottom:16px;width:auto;transform:none;height:auto;min-height:120px;padding:12px 14px;border-radius:22px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-content:start;overflow:hidden}
- .card h3{font-size:16.5px;line-height:1.2;align-self:center}.card em{display:none}.card p{grid-column:1/-1;font-size:13.5px;line-height:1.35;margin:5px 0 0}.card .btn{width:auto;min-height:36px;font-size:14px;padding:0 14px;grid-column:2;grid-row:1}
+ .card{left:var(--g);right:var(--g);top:auto;bottom:16px;width:auto;transform:none;height:auto;padding:12px 14px;border-radius:22px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-content:start;overflow:hidden}
+ .card p.iz{display:none}.card h3{font-size:16.5px;line-height:1.2;align-self:center}.card em{display:none}.card p{grid-column:1/-1;font-size:13.5px;line-height:1.35;margin:5px 0 0}.card .btn{width:auto;min-height:36px;font-size:14px;padding:0 14px;grid-column:2;grid-row:1}
  .tools{bottom:144px;left:var(--g);right:var(--g);transform:none;gap:12px;padding:3px 4px 3px 14px;background:#fff}
  .tools label{grid-template-columns:minmax(0,1fr);gap:0;flex:1;font-size:12px;line-height:1.2;padding-top:3px}.tools label input{height:24px}.tools button{width:38px;height:34px;font-size:21px}.tools button+button::before{top:9px;bottom:9px}
  input[type=range]::-webkit-slider-thumb{width:28px;height:18px;margin-top:-6px}input[type=range]::-moz-range-thumb{width:28px;height:18px}
@@ -262,7 +262,7 @@ const K=[
  {y:1.2,h:1.06,yaw:-.25,sx:.2,ex:0,pulse:1,vis:{...off,arteriya:1,vena:1,yurak:1,teri:.16},m:{y:1.22,h:1.6,sy:.1}},
  {y:1.14,h:1.3,yaw:.38,sx:.19,ex:0,vis:{...off,azo:1,yurak:1,teri:.1},m:{y:1.14,h:1.8,sy:.12}},
  {y:1.59,h:.4,yaw:.85,sx:.19,ex:0,vis:{...off,miya:1,teri:.12},m:{h:.64,sy:.12}},
- {y:1.18,h:1.5,yaw:-.3,sx:0,sy:0,ex:0,vis:{...all},m:{y:1.1,h:2.05,sy:.1},ui:1}];
+ {y:1.18,h:1.5,yaw:-.3,sx:0,sy:0,ex:0,vis:{...all},m:{y:1.1,h:1.55,sy:.1},ui:1}];
 const BOSH=1.745; // boş tepasi (m)
 const LB={3:[['yurak',/^wall of .*ventricle/i,'Yurak'],['yurak',/^arch of aorta/i,'Aorta yoyi'],['yurak',/^superior vena cava/i,'Yuqori kovak vena'],['arteriya',/left common carotid/i,'Uyqu arteriyasi']],
  4:[['azo',/^trachea/i,'Traxeya',0,.033],['azo',/segment (VIII|V)$/i,'Jigar'],['azo',/^stomach/i,'Oşqozon',.05,.017],['azo',/inferior lobe of left lung/i,'Öpka'],['azo',/^spleen/i,'Taloq',.026,0],['azo',/^transverse colon/i,'Yöğon içak'],['azo',/^left testis/i,'Moyak'],['yurak',/^wall of .*ventricle/i,'Yurak']],
@@ -304,7 +304,9 @@ const PHONE=mob(),LP={3:[['Yurak',.0217,.3901],['Aorta yoyi',.0075,.3403],['Yuqo
  4:[['Traxeya',.0005,.2745],['Jigar',-.0447,.4367],['Oşqozon',.0365,.4185],['Öpka',.0436,.3653],['Taloq',.0575,.4475],['Yöğon içak',-.0087,.4662],['Yurak',.0083,.359]],
  5:[['Miyaça',0.1196,0.3925],['Ensa bölagi',0.1536,0.3341],['Peşona bölagi',0.01,0.2614],['Çakka bölagi',0.0941,0.3456],['Tepa bölagi',0.1215,0.2619]]};
 // 1–5 sahna: ostida videoning birinçi kadri, ustida videoning özi (bitta idişda, şuning uçun almaşganda rang özgarmaydi); 6 — oddiy rasm
-const kadr=PHONE?[1,2,3,4,5,6].map(i=>{const m=new Image(i<6?1280:1500,2000);m.alt='';m.decoding='async';let d=m;if(i<6){d=document.createElement('div');d.append(m)}d.img=m;d.className='kadr';$('labs').before(d);return d}):[];
+// skelet, a’zolar va oxirgi tana boşqalaridan kiçik çiqqan: kadr kattalaştiriladi (ölçam, qaysi nuqtadan)
+const KS={2:[1.3,.12],4:[1.25,.27],6:[1.32,.111]},ks=i=>KS[i]||[1,.111];
+const kadr=PHONE?[1,2,3,4,5,6].map(i=>{const m=new Image(i<6?1280:1500,2000);m.alt='';m.decoding='async';let d=m;if(i<6){d=document.createElement('div');d.append(m)}d.img=m;d.className='kadr';d.style.transformOrigin=`50% ${ks(i)[1]*100}%`;d.style.transform=`translateX(-50%) scale(${ks(i)[0]})`;$('labs').before(d);return d}):[];
 // rasm oldindan oçib qöyiladi, surganda silkinmasin
 const olib=(d,i)=>d._d??=(d.img.src=i<6?`assets/sahna/kadr-${i}.webp?v=5`:'assets/sahna/sahna-6.webp?v=5',d.img.decode().catch(()=>{}));
 // Jonli harakat: har sahnaning 8 soniyalik videosi oldindan töliq yuklab qöyiladi, sahna körinişi bilan yuradi
@@ -314,7 +316,7 @@ const vid=kadr.map(()=>null),VOK=PHONE&&!calm&&!navigator.connection?.saveData;l
 const vol=i=>{const d=kadr[i-1];return d._v??=fetch(`assets/sahna/sahna-${i}.mp4?v=4`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.f=0;d.append(v);v.load();vid[i-1]=v}).catch(()=>{setTimeout(()=>d._v=null,4000)})};
 // avval barça kadrlar (surganda kutib qolmasin), keyin 1-video, keyin 3D fayllar oldindan, oxirida qolgan videolar
 const isit=async()=>{if(navigator.connection?.saveData||loading)return;try{const m=await(await fetch('assets/tana/tana.json?v=7')).json();for(const s in m.sys){if(loading)return;await(await fetch(`assets/tana/${s}${eco?'.l.bin?v=6':'.bin?v=5'}`)).arrayBuffer()}}catch{}};
-if(PHONE)addEventListener('load',async()=>{for(let i=1;i<7;i++)await olib(kadr[i-1],i);if(VOK)await vol(1);await isit();if(VOK)for(let i=2;i<6;i++)await vol(i)});
+if(PHONE)addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(async()=>{for(let i=1;i<7;i++)await olib(kadr[i-1],i);if(VOK)await vol(1);await isit();if(VOK)for(let i=2;i<6;i++)await vol(i)},{timeout:1500}));
 const yur=v=>{v.go=1;v.r=0;const ok=()=>v.r=1;v.requestVideoFrameCallback?v.requestVideoFrameCallback(ok):v.addEventListener('timeupdate',ok,{once:true});v.play().catch(e=>{if(v.go&&e.name==='NotAllowedError')v.go=2})};
 function video(p,t){
  const dt=Math.min(50,t-vt);vt=t;if(!VOK)return;
@@ -334,13 +336,13 @@ function telefon(p,t){
  if(p>4.5&&!loading&&(t-scT>160||p>5.4)){loading=1;start()}
  video(p,t);if(p===tp){if(labFor>0&&vid[labFor-1]?.f)yoz(p);return}tp=p;const st=(e,o)=>{o=+o.toFixed(3);if(e._o!==o){e._o=o;e.style.opacity=o;e.style.visibility=o?'visible':'hidden'}},cl=x=>Math.min(1,Math.max(0,x));
  st($('foto'),1-cl((p-.16)/.2));
- kadr.forEach((m,k)=>{const i=k+1;if(p>i-1.7)olib(m,i);const a=i===1?cl((p-.3)/.16):ease(cl((p-i+.5)/.4)),b=i===6?(live?1:0):ease(cl((p-i-.55)/.4));st(m,m._a=a*(1-b));if(a&&b<1)m.style.transform=`translateX(-50%) scale(${(1+.05*Math.max(0,i-p,p-i-.5)).toFixed(4)})`});
+ kadr.forEach((m,k)=>{const i=k+1;if(p>i-1.7)olib(m,i);const a=i===1?cl((p-.3)/.16):ease(cl((p-i+.5)/.4)),b=i===6?(live?1:0):ease(cl((p-i-.55)/.4));st(m,m._a=a*(1-b));if(a&&b<1)m.style.transform=`translateX(-50%) scale(${(ks(i)[0]*(1+.05*Math.max(0,i-p,p-i-.5))).toFixed(4)})`});
  st(cv,live?ease(cl((p-5.5)/.4)):0);setSeg(p);
  txt.forEach((d,i)=>{const a=p-i;st(d,i===0?cl(1-Math.max(0,a-.16)*5.5):Math.min(cl((a+.12)*7),cl((.72-a)*6)))});st($('atlas'),cl((p-5.8)*6));
  const li=LP[Math.floor(p)]&&p%1<.5?Math.floor(p):-1;if(labFor!==li){labFor=li;labs.innerHTML='';lb=(LP[li]||[]).map(([x,X,Y],j)=>{const e=document.createElement('div');e.className='lab';e.dataset.k=x;e.textContent=tr(x);labs.append(e);return{e,X,Y,d:SUR[li][j]}})}
  if(li>0)yoz(p)}
 // yozuvlar tana bilan birga suriladi
-const yoz=p=>{const W=stage.clientWidth,H=stage.clientHeight,v=vid[labFor-1],q=v?.f?v.f*yol(v.currentTime):0;labLay(lb.map(l=>({l,b:W/2+l.X*H,x:W/2+(l.X+l.d*q)*H,y:82+(l.Y-.111)*H})),p%1<.45)};
+const yoz=p=>{const W=stage.clientWidth,H=stage.clientHeight,v=vid[labFor-1],q=v?.f?v.f*yol(v.currentTime):0,[k,o]=ks(labFor);labLay(lb.map(l=>({l,b:W/2+l.X*H*k,x:W/2+(l.X+l.d*q)*H*k,y:82+(o-.111+(l.Y-o)*k)*H})),p%1<.45)};
 // A’zolar sahnasida yozuvlar a’zolarni tösmasin: ikki çetda ustun bölib turadi
 const labLay=(pts,vis)=>{const W=stage.clientWidth,ust=labFor===4,xa=Math.min(...pts.map(o=>o.b??o.x)),xb=Math.max(...pts.map(o=>o.b??o.x)),cx=pts.reduce((a,o)=>a+(o.b??o.x),0)/pts.length;
   for(const sd of[0,1]){const c=pts.filter(o=>(ust?+/^(Öpka|Oşqozon|Taloq)$/.test(o.l.e.dataset.k):(o.b??o.x)<cx?0:1)===sd).sort((a,b)=>a.y-b.y);let py=-99;for(const o of c){const yy=Math.max(o.y-14,py+(mob()?25:32));py=yy;const e=o.l.e,g2=mob()?26:54,ww=e._w||=e.offsetWidth;e.className='lab'+(sd?'':' l');let x=ust?(sd?xb+g2*.8:xa-g2*.8-ww):sd?o.x+g2:o.x-g2-ww;x=Math.max(8,Math.min(W-ww-8,x));e.style.setProperty('--w',Math.max(0,(sd?x-o.x:o.x-x-ww)-(ust?0:2))+'px');e.style.transform=`translate(${x}px,${yy}px)`;e.style.opacity=vis?1:0}}};
@@ -377,7 +379,7 @@ let LG=null;const LGC={};const W=l=>(LG&&LG[l])||T.meta.lugat[l],nm=l=>W(l)[0],d
 const paint=()=>{dirty=1;T.flag((s,i)=>sel&&sel.s===s&&(sel.i===i||(quiz&&T.meta.sys[s].parts[i][5]===sel.l))?1:0)};
 const show=p=>{sel=p;const[,,,tp]=T.meta.lugat[p.l],n=nm(p.l),d=ds(p.l);$('card').innerHTML=`<h3></h3><em lang="en"></em><p></p>`+(tp?`<a class="btn" href="${link('p--topics--'+tp)}">${t('Darsini öqiş')}</a>`:`<button type="button" class="btn">${t('Maşqni boşlaş')}</button>`);
  const c=$('card');c.querySelector('h3').textContent=n;c.querySelector('em').textContent=(side(p)?side(p)+' '+t('tomon')+' · ':'')+p.en;c.querySelector('p').textContent=d;const b=c.querySelector('button');if(b)b.onclick=play;paint()};
-const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML=`<h3>${t('Modeldan biror qismni tanlang')}</h3><p>${t('Tanlagan qismingizning nomi va vazifasi şu yerda körinadi. Maşqda esa nomi berilgan qismni modeldan topasiz.')}</p><button type="button" class="btn">${t('Maşqni boşlaş')}</button>`;$('card').querySelector('button').onclick=play};
+const intro=()=>{sel=null;quiz=null;paint();$('card').innerHTML=`<h3>${t('Modeldan biror qismni tanlang')}</h3><p class="iz">${t('Tanlagan qismingizning nomi va vazifasi şu yerda körinadi. Maşqda esa nomi berilgan qismni modeldan topasiz.')}</p><button type="button" class="btn">${t('Maşqni boşlaş')}</button>`;$('card').querySelector('button').onclick=play};
 const GOAL=['Jigar','Taloq','Buyrak','Son suyagi','Deltasimon muşak','Oşqozon','Kurak suyagi','Aorta','Siydik pufagi (qovuq)','Tizza qopqoği'];
 const sysOn=s=>{LAY.forEach((l,i)=>{if((l[3]||[l[0]]).includes(s)&&!on[s])$('lay').querySelectorAll('button')[i].click()})};
 function play(){quiz={list:GOAL.slice().sort(()=>Math.random()-.5).slice(0,5),n:0,ok:0};ask()}
@@ -410,6 +412,6 @@ try{T=await tana(cv,{base:'assets/tana/',lite:eco,onProgress:f=>{if(PHONE)$('car
 catch(e){console.error(e);T=null;if(PHONE){$('card').innerHTML=`<h3>${t('3D oçilmadi')}</h3><p>${t('Brauzeringizni yangilab köring. Darslar 3D siz ham işlaydi.')}</p>`;return}$('foto').style='';document.documentElement.classList.add('no3d');$('bar').remove()}}
 if(PHONE){$('bar').remove();requestAnimationFrame(frame)}else start();
 </script>
-<script>/* telefonda: karta matni ko'paysa (tarjima yoki katta shrift), boshqaruv paneli va qatlamlar uning ustiga çiqmasin */(()=>{const c=document.getElementById('card'),t=document.querySelector('#atlas .tools'),l=document.querySelector('#atlas .lay'),m=matchMedia('(max-width:760px)');if(!c||!t||!l)return;const f=()=>{if(!m.matches){t.style.bottom=l.style.bottom='';return}const b=16+c.offsetHeight+8;t.style.bottom=b+'px';l.style.bottom=(b+t.offsetHeight+12)+'px'};new ResizeObserver(f).observe(c);m.addEventListener('change',f);f()})()</script>
+<script>/* telefonda: karta matni ko'paysa (tarjima yoki katta shrift), boshqaruv paneli va qatlamlar uning ustiga çiqmasin */(()=>{const c=document.getElementById('card'),t=document.querySelector('#atlas .tools'),l=document.querySelector('#atlas .lay'),m=matchMedia('(max-width:760px)');if(!c||!t||!l)return;const f=()=>{if(!m.matches){t.style.bottom=l.style.bottom='';l.parentNode.style.removeProperty('--fh');return}const b=16+c.offsetHeight+8;t.style.bottom=b+'px';const lb=b+t.offsetHeight+12;l.style.bottom=lb+'px';l.parentNode.style.setProperty('--fh',(lb+l.offsetHeight+60)+'px')};new ResizeObserver(f).observe(c);m.addEventListener('change',f);f()})()</script>
 </body>
 </html>
